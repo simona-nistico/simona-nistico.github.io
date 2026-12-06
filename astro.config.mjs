@@ -6,5 +6,6 @@ export default defineConfig({
   site: 'https://simona-nistico.github.io',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
+  redirects: { '/home': '/' },
   integrations: [sitemap()],
 });

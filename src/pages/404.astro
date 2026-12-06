@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { CV_PATH } from '../data/links';
+---
+<BaseLayout title="Page not found – Simona Nisticò" description="The requested page does not exist on Simona Nisticò's website." noindex>
+  <section class="hero" style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-block: 56px">
+    <span class="icon-badge" style="width: 72px; height: 72px; flex-basis: 72px; border-radius: 24px"><Icon name="explore_off" size={36} /></span>
+    <p class="eyebrow" style="margin: 0">Error 404</p>
+    <h1 class="page-title" style="margin: 0">This page does not exist</h1>
+    <p class="lead">The link may be outdated: the site was recently reorganised. Try one of the sections below or use the menu.</p>
+    <div class="actions" style="margin-top: 8px">
+      <a class="btn btn--filled" href="/"><Icon name="home" />Home</a>
+      <a class="btn btn--tonal" href="/publications/"><Icon name="menu_book" />Publications</a>
+      <a class="btn btn--outlined" href={CV_PATH}><Icon name="download" />CV (PDF)</a>
+    </div>
+  </section>
+</BaseLayout>

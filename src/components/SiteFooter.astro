@@ -1,0 +1,10 @@
+---
+import { profile } from '../data/profile';
+const updated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+---
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>{profile.affiliation.department} · {profile.affiliation.name} · Rende (CS), Italy</span>
+    <span>Updated {updated}</span>
+  </div>
+</footer>

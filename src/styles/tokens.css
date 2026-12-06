@@ -1,0 +1,54 @@
+/* Design tokens — values from the approved mockup (Material 3 dark scheme). */
+:root {
+  color-scheme: dark;
+
+  --color-bg: #141218;                    /* surface */
+  --color-surface: #1d1b20;               /* surface-container-low: cards, sidebar */
+  --color-surface-2: #211f26;             /* surface-container: hero containers */
+  --color-surface-3: #2b2930;             /* surface-container-high: link buttons, tiles */
+  --color-text: #e6e0e9;                  /* on-surface */
+  --color-muted: #cac4d0;                 /* on-surface-variant */
+  --color-accent: #d0bcff;                /* primary */
+  --color-accent-hover: #eaddff;
+  --color-on-accent: #381e72;             /* on-primary */
+  --color-accent-container: #4f378b;      /* primary-container */
+  --color-on-accent-container: #eaddff;
+  --color-secondary-container: #4a4458;
+  --color-on-secondary-container: #e8def8;
+  --color-border: #49454f;                /* outline-variant */
+  --color-outline: #938f99;               /* outline */
+  --color-scrim: rgb(0 0 0 / 0.5);
+
+  --font-heading: 'Source Sans 3 Variable', 'Source Sans 3', system-ui, sans-serif;
+  --font-body: var(--font-heading);
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --step--2: 0.8125rem;  /* 13 caption */
+  --step--1: 0.875rem;   /* 14 label */
+  --step-0: 1rem;        /* 16 body */
+  --step-0-5: 0.9375rem; /* 15 body small */
+  --step-1: 1.1875rem;   /* 19 title (papers, cards) */
+  --step-2: 1.375rem;    /* 22 title large */
+  --step-3: 1.625rem;    /* 26 section headline */
+  --step-4: 2.25rem;     /* 36 page title */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius: 16px;
+  --radius-lg: 28px;
+  --radius-full: 999px;
+
+  --content-max: 1200px;
+  --sidebar-width: 300px;
+  --topbar-height: 64px;
+  --bottombar-height: 80px;
+}

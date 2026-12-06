@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { profile } from '../data/profile';
+import { CV_PATH } from '../data/links';
+import { currentNavId } from '../data/nav';
+
+export interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+}
+const { title } = Astro.props;
+const current = currentNavId(Astro.url.pathname);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.ico" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <a class="topbar__title" href="/">{profile.name}</a>
+      <button class="icon-btn" type="button" popovertarget="drawer" aria-label="Open menu"><Icon name="menu" size={24} /></button>
+    </header>
+    <div id="drawer" class="drawer" popover>
+      <div class="drawer__head">
+        <span>{profile.name}</span>
+        <button class="icon-btn" type="button" popovertarget="drawer" popovertargetaction="hide" aria-label="Close menu"><Icon name="close" size={24} /></button>
+      </div>
+      <nav aria-label="Main menu"><SiteNav variant="list" current={current} /></nav>
+      <hr class="divider" style="margin: 12px 16px" />
+      <div class="drawer__actions">
+        <a class="btn btn--filled" href={CV_PATH}><Icon name="download" />Download CV</a>
+        <a class="btn btn--outlined" href={`mailto:${profile.email}`}><Icon name="mail" />Email</a>
+      </div>
+    </div>
+
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="side-card">
+          <SiteHeader>
+            <nav aria-label="Main"><SiteNav variant="list" current={current} /></nav>
+          </SiteHeader>
+        </div>
+      </aside>
+      <main id="main" class="main">
+        <slot />
+      </main>
+    </div>
+    <SiteFooter />
+    <SiteNav variant="bottom" current={current} />
+  </body>
+</html>

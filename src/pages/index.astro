@@ -1,13 +1,10 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Simona Nisticò</title>
-  </head>
-  <body>
-    <h1>Simona Nisticò</h1>
-  </body>
-</html>
+<BaseLayout title="Simona Nisticò – Explainable AI researcher, University of Calabria" description="Simona Nisticò, Post-doctoral Researcher at DIMES, University of Calabria, working on explainable AI, anomaly explanation and federated learning.">
+  <section class="hero">
+    <h1 class="eyebrow">Research</h1>
+    <p class="statement">{profile.researchStatement}</p>
+  </section>
+</BaseLayout>
