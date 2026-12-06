@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parsePublications } from '../src/lib/bibtex';
+import { latexToUnicode, parsePublications } from '../src/lib/bibtex';
 
 const article = `@article{a2024,
   author = {Angiulli, Fabrizio and Nistic{\\\`o}, Simona},
@@ -97,5 +97,34 @@ describe('publications.bib', () => {
     expect(new Set(pubs.map((p) => p.key)).size).toBe(20);
     expect(pubs.every((p) => p.authors.some((a) => a.includes('Nisticò')))).toBe(true);
     expect(pubs.filter((p) => p.featured).length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('latexToUnicode (review finding I2)', () => {
+  it.each([
+    ["Mart{\\'{\\i}}n", 'Martín'],
+    ['\\v{C}apek', 'Čapek'],
+    ['{\\o}ystein', 'øystein'],
+    ['Stra{\\ss}e', 'Straße'],
+    ['Erd\\H{o}s', 'Erdős'],
+    ['\\.Zak', 'Żak'],
+    ['{\\L}ukasz', 'Łukasz'],
+    ['Machine Learning \\& Knowledge Extraction', 'Machine Learning & Knowledge Extraction'],
+    ['a---b', 'a—b'],
+    ['1--2', '1–2'],
+  ])('%s → %s', (input, expected) => {
+    expect(latexToUnicode(input)).toBe(expected);
+  });
+});
+
+describe('parsePublications robustness (review finding I3)', () => {
+  it('ignores @comment and @preamble blocks', () => {
+    const bib = '@comment{jabref-meta: databaseType:bibtex;}\n@preamble{"x"}\n' + conf;
+    expect(parsePublications(bib)).toHaveLength(1);
+  });
+
+  it('explains unparseable files instead of a cryptic error', () => {
+    expect(() => parsePublications('@article{broken, title={T, year={2020}}')).toThrow(/publications\.bib could not be parsed/);
+    expect(() => parsePublications('@string{ml = "Machine Learning"}\n' + conf)).toThrow(/@string/);
   });
 });

@@ -30,23 +30,58 @@ const TYPE_MAP: Record<string, PublicationType> = {
 };
 
 const COMBINING: Record<string, string> = {
-  '`': '̀',
-  "'": '́',
-  '^': '̂',
-  '~': '̃',
-  '"': '̈',
+  '`': '\u0300',
+  "'": '\u0301',
+  '^': '\u0302',
+  '~': '\u0303',
+  '"': '\u0308',
+  '=': '\u0304',
+  '.': '\u0307',
+  u: '\u0306',
+  v: '\u030C',
+  H: '\u030B',
+  c: '\u0327',
 };
 
-/** Turns LaTeX accents and grouping braces into plain Unicode text. */
+const SPECIAL: Record<string, string> = {
+  ss: 'ß', aa: 'å', AA: 'Å', ae: 'æ', AE: 'Æ', oe: 'œ', OE: 'Œ', o: 'ø', O: 'Ø', l: 'ł', L: 'Ł', i: 'ı', j: 'ȷ',
+};
+
+const base = (ch: string) => (ch === '\\i' ? 'i' : ch === '\\j' ? 'j' : ch);
+
+/** Turns LaTeX accents, special letters and grouping braces into plain Unicode text. */
 export function latexToUnicode(s: string): string {
   return s
-    .replace(/\{?\\c\s*\{?([cC])\}?\}?/g, (_, c: string) => (c === 'c' ? 'ç' : 'Ç'))
-    .replace(/\{?\\([`'^~"])\s*\{?([A-Za-z])\}?\}?/g, (_, acc: string, ch: string) => ch + COMBINING[acc])
+    .replace(/\{?\\([`'^~"=.])\s*\{?(\\[ij]|[A-Za-z])\}?\}?/g, (_, acc: string, ch: string) => base(ch) + COMBINING[acc])
+    .replace(/\{?\\([uvHc])(?:\s+|\s*\{)(\\[ij]|[A-Za-z])\}?\}?/g, (_, acc: string, ch: string) => base(ch) + COMBINING[acc])
+    .replace(/\\(ss|aa|AA|ae|AE|oe|OE|o|O|l|L|i|j)(?![A-Za-z])/g, (_, name: string) => SPECIAL[name])
+    .replace(/\\&/g, '&')
     .replace(/[{}]/g, '')
+    .replace(/---/g, '—')
     .replace(/--/g, '–')
     .replace(/\s+/g, ' ')
     .trim()
     .normalize('NFC');
+}
+
+/** Removes @comment{...} and @preamble{...} blocks, which may contain unbalanced text. */
+function stripNonEntries(bib: string): string {
+  let out = '';
+  let i = 0;
+  const re = /@(comment|preamble)\s*[{(]/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(bib))) {
+    out += bib.slice(i, m.index);
+    let depth = 1;
+    let j = re.lastIndex;
+    for (; j < bib.length && depth > 0; j++) {
+      if (bib[j] === '{' || bib[j] === '(') depth++;
+      else if (bib[j] === '}' || bib[j] === ')') depth--;
+    }
+    i = j;
+    re.lastIndex = j;
+  }
+  return out + bib.slice(i);
 }
 
 function formatName(raw: string): string {
@@ -64,8 +99,16 @@ function cleanBibtex(entryType: string, key: string, tags: Record<string, string
 }
 
 export function parsePublications(bib: string): Publication[] {
-  const withoutComments = bib.replace(/^[ \t]*%.*$/gm, '');
-  const entries = bibtexParse.toJSON(withoutComments);
+  const cleaned = stripNonEntries(bib.replace(/^[ \t]*%.*$/gm, ''));
+  if (/@string\s*[{(]/i.test(cleaned)) {
+    throw new Error('publications.bib could not be parsed: @string macros are not supported, write the full text in each entry');
+  }
+  let entries: ReturnType<typeof bibtexParse.toJSON>;
+  try {
+    entries = bibtexParse.toJSON(cleaned);
+  } catch (err) {
+    throw new Error(`publications.bib could not be parsed (check for a missing brace or comma): ${(err as Error).message}`);
+  }
   const pubs = entries.map((entry): Publication => {
     const key = entry.citationKey;
     const entryType = entry.entryType.toLowerCase();

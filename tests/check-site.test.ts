@@ -25,6 +25,7 @@ ${jsonld ? `<script type="application/ld+json">${person}</script>` : ''}</head><
 }
 
 const homeBody = `<p>Simona Nisticò</p>
+<div data-mobile-profile><a href="https://scholar.google.com/citations?user=x">Scholar</a></div>
 <a href="https://scholar.google.com/citations?user=x">Scholar</a><a href="https://orcid.org/0000">ORCID</a><a href="https://dblp.org/pid/1">DBLP</a>
 <article data-pub>a</article><article data-pub>b</article><article data-pub>c</article>`;
 
@@ -79,5 +80,11 @@ describe('checkHtml', () => {
     const full = '<section data-news-section><h2>News</h2><ul><li data-news-item>x</li></ul></section>';
     expect(checkHtml(page('/news/', { body: empty }), '/news/').join(' ')).toMatch(/news/i);
     expect(checkHtml(page('/news/', { body: full }), '/news/')).toEqual([]);
+  });
+
+  it('requires a mobile profile block with the Scholar link on the home page (review finding I1)', () => {
+    const body = homeBody.replace(/<div data-mobile-profile>.*?<\/div>/, '');
+    const errors = checkHtml(page('/', { body, jsonld: true, title: 'Simona Nisticò – Explainable AI researcher, University of Calabria' }), '/');
+    expect(errors.join(' ')).toMatch(/mobile profile/);
   });
 });

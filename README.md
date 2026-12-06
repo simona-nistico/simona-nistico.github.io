@@ -15,7 +15,8 @@ si clicca sull'icona della matita (o su **Add file → Create new file**), si mo
    `2026-12-best-paper.md`.
 4. Incollare e modificare:
    - `date`: la data nel formato `AAAA-MM-GG`;
-   - `title`: una frase breve (usata come testo alternativo);
+   - `title`: una frase breve, mostrata al posto del testo se sotto la seconda riga `---` non si scrive nulla;
+   - `link` (facoltativo): indirizzo a cui collegare il titolo quando non c'è testo;
    - `icon` (facoltativo): il nome di un'icona [Material Symbols](https://fonts.google.com/icons), per esempio
      `article`, `event`, `work`, `school`;
    - `precision: year` (facoltativo) per mostrare solo l'anno invece di mese e anno;

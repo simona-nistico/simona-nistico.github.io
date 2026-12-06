@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { selectNews, formatNewsDate } from '../src/lib/news';
+import { selectNews, formatNewsDate, newsFallback } from '../src/lib/news';
 
 const entry = (day: string, draft = false) => ({ id: day, data: { date: new Date(day), draft } });
 
@@ -28,5 +28,16 @@ describe('formatNewsDate', () => {
     expect(formatNewsDate(new Date('2025-05-01'))).toBe('May 2025');
     expect(formatNewsDate(new Date('2025-09-01'))).toBe('Sep 2025');
     expect(formatNewsDate(new Date('2025-09-23'), 'year')).toBe('2025');
+  });
+});
+
+describe('newsFallback (review finding I4)', () => {
+  it('uses title and link when the entry has no body text', () => {
+    expect(newsFallback({ title: 'Paper accepted', link: 'https://x.org' }, '  \n')).toEqual({ text: 'Paper accepted', link: 'https://x.org' });
+    expect(newsFallback({ title: 'Paper accepted' }, undefined)).toEqual({ text: 'Paper accepted', link: undefined });
+  });
+
+  it('returns null when the body has text', () => {
+    expect(newsFallback({ title: 'T' }, 'Some text.')).toBeNull();
   });
 });

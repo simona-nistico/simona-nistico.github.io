@@ -1,7 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
-import { formatNewsDate } from '../lib/news';
+import { formatNewsDate, newsFallback } from '../lib/news';
 
 interface Props {
   items: CollectionEntry<'news'>[];
@@ -36,7 +36,11 @@ const years = grouped ? [...new Set(items.map((e) => e.data.date.getUTCFullYear(
                   <time class="row-aside" datetime={entry.data.date.toISOString().slice(0, 10)}>
                     {formatNewsDate(entry.data.date, entry.data.precision)}
                   </time>
-                  <div class="news-text"><Content /></div>
+                  {(() => {
+                    const fb = newsFallback(entry.data, entry.body);
+                    if (!fb) return <div class="news-text"><Content /></div>;
+                    return <p class="news-text">{fb.link ? <a href={fb.link}>{fb.text}</a> : fb.text}</p>;
+                  })()}
                 </div>
               </li>
             ))}

@@ -51,6 +51,10 @@ export function checkHtml(html, path, { allowTodo = false } = {}) {
       if (!hrefs.some((h) => h.includes(host))) errors.push(`home: missing link to ${label}`);
     }
     if (root.querySelectorAll('[data-pub]').length < 3) errors.push('home: fewer than 3 publications');
+    const mobile = root.querySelector('[data-mobile-profile]');
+    if (!mobile || !mobile.querySelector('a[href*="scholar.google.com"]')) {
+      errors.push('home: missing mobile profile block (data-mobile-profile with profile links)');
+    }
   }
   return errors;
 }

@@ -13,3 +13,12 @@ const monthYear = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'nume
 export function formatNewsDate(date: Date, precision: DatePrecision = 'month'): string {
   return precision === 'year' ? String(date.getUTCFullYear()) : monthYear.format(date);
 }
+
+/** Text to show for an entry without Markdown body: its title, linked when `link` is set. */
+export function newsFallback(
+  data: { title: string; link?: string },
+  body: string | undefined,
+): { text: string; link?: string } | null {
+  if (body && body.trim()) return null;
+  return { text: data.title, link: data.link };
+}

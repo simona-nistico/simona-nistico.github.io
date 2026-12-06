@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PublicationList from '../components/PublicationList.astro';
 import NewsList from '../components/NewsList.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import { getCollection } from 'astro:content';
 import { profile } from '../data/profile';
 import { publications } from '../data/publications';
@@ -20,6 +21,10 @@ const news = selectNews(await getCollection('news'), 5);
   description="Simona Nisticò, Post-doctoral Researcher at DIMES, University of Calabria, working on explainable AI, anomaly explanation and federated learning."
   jsonLd={jsonLd}
 >
+  <div class="side-card mobile-only mobile-profile" data-mobile-profile>
+    <SiteHeader />
+  </div>
+
   <h1 class="visually-hidden">Simona Nisticò, PhD – Post-doctoral Researcher, University of Calabria</h1>
 
   <section class="hero" aria-labelledby="research-heading">
@@ -49,6 +54,7 @@ const news = selectNews(await getCollection('news'), 5);
 </BaseLayout>
 
 <style>
+  @media (max-width: 899px) { .mobile-profile.mobile-only { display: flex; } }
   .theme-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: var(--space-5); }
   .theme-card { background: var(--color-surface); border-radius: var(--radius); padding: 20px; }
   .arrow-link {
