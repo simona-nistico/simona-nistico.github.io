@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationList from '../components/PublicationList.astro';
+import { publications } from '../data/publications';
+import { profile } from '../data/profile';
+---
+<BaseLayout
+  title="Publications – Simona Nisticò"
+  description="Journal articles, conference papers and book chapters by Simona Nisticò on explainable AI, anomaly explanation and federated learning, with BibTeX."
+>
+  <PublicationList items={publications} filters>
+    <h1 class="page-title">Publications</h1>
+    <p class="lead">
+      {publications.length} peer-reviewed works, with code and BibTeX where available. The complete record is also on{' '}
+      <a href={profile.links.scholar}>Google Scholar</a> and <a href={profile.links.dblp}>DBLP</a>.
+    </p>
+  </PublicationList>
+</BaseLayout>

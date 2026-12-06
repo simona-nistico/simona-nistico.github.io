@@ -16,6 +16,7 @@
     "@astrojs/sitemap": "3.7.7",
     "@fontsource-variable/source-sans-3": "5.3.1",
     "@material-symbols/svg-400": "0.49.0",
+    "@orcid/bibtex-parse-js": "0.0.25",
     "astro": "7.4.14"
   },
   "devDependencies": {

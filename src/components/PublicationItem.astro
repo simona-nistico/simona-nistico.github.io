@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+import type { Publication, PublicationType } from '../lib/bibtex';
+
+interface Props {
+  pub: Publication;
+  headingLevel?: 'h2' | 'h3';
+}
+const { pub, headingLevel: Heading = 'h3' } = Astro.props;
+
+const TYPE_ICON: Record<PublicationType, string> = {
+  Journal: 'article',
+  Conference: 'groups',
+  'Book Chapter': 'auto_stories',
+  Preprint: 'draft',
+};
+const links = [
+  pub.pdf && { href: pub.pdf, icon: 'picture_as_pdf', label: 'PDF' },
+  pub.doi && { href: `https://doi.org/${pub.doi}`, icon: 'link', label: 'DOI' },
+  pub.code && { href: pub.code, icon: 'code', label: 'Code' },
+  pub.slides && { href: pub.slides, icon: 'slideshow', label: 'Slides' },
+].filter(Boolean) as { href: string; icon: string; label: string }[];
+const isMe = (a: string) => a.includes('Nisticò');
+const search = [pub.title, pub.venue, ...pub.authors].join(' ').toLowerCase();
+---
+<article class="card pub" data-pub data-type={pub.type} data-year={pub.year} data-search={search}>
+  <p class="card-meta">
+    <span><Icon name={TYPE_ICON[pub.type]} size={18} />{pub.type}</span>
+    {pub.featured && <span class="badge"><Icon name="star" size={16} />Featured</span>}
+    <span class="pub-year">{pub.year}</span>
+  </p>
+  <Heading class="card-title">{pub.title}</Heading>
+  <p class="card-text pub-authors">
+    {pub.authors.map((a, i) => (
+      <>{i > 0 && ', '}{isMe(a) ? <strong class="me">{a}</strong> : a}</>
+    ))}
+    {pub.venue && <> · <em>{pub.venue}</em></>}
+  </p>
+  <div class="actions pub-actions">
+    {links.map((l) => (
+      <a class="link-btn" href={l.href} rel={l.href.startsWith('http') ? 'noopener' : undefined}>
+        <Icon name={l.icon} size={18} />{l.label}<span class="visually-hidden">: {pub.title}</span>
+      </a>
+    ))}
+  </div>
+  <details class="bibtex">
+    <summary class="link-btn"><Icon name="format_quote" size={18} />BibTeX</summary>
+    <div class="bibtex-box">
+      <pre>{pub.bibtex}</pre>
+      <button type="button" class="btn btn--outlined btn--small" data-copy hidden>
+        <Icon name="content_copy" size={18} /><span data-copy-label>Copy</span>
+      </button>
+    </div>
+  </details>
+</article>
+
+<style>
+  .pub .pub-authors { margin-bottom: var(--space-3); }
+  .pub .me { color: var(--color-text); font-weight: 600; }
+  .pub-year { display: none !important; }
+  .pub-actions:empty { display: none; }
+  .bibtex { margin-top: var(--space-2); }
+  .bibtex summary { list-style: none; cursor: pointer; width: fit-content; }
+  .bibtex summary::-webkit-details-marker { display: none; }
+  .bibtex[open] summary { background: var(--color-secondary-container); color: var(--color-on-secondary-container); }
+  .bibtex-box {
+    margin-top: var(--space-3); background: var(--color-bg); border: 1px solid var(--color-border);
+    border-radius: 12px; padding: 14px 16px; display: flex; gap: var(--space-3); align-items: flex-start;
+  }
+  .bibtex-box pre {
+    flex: 1; min-width: 0; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere;
+    font: 13px/1.5 ui-monospace, Menlo, monospace; color: var(--color-muted);
+  }
+  .btn--small { min-height: 36px; padding: 0 14px 0 10px; font-size: var(--step--1); flex: none; }
+  @media (max-width: 599px) { .bibtex-box { flex-direction: column; } }
+</style>
