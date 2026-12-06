@@ -2,14 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PublicationList from '../components/PublicationList.astro';
+import NewsList from '../components/NewsList.astro';
+import { getCollection } from 'astro:content';
 import { profile } from '../data/profile';
 import { publications } from '../data/publications';
 import { researchThemes } from '../data/research';
 import { buildPersonJsonLd } from '../lib/jsonld';
 import { selectFeatured } from '../lib/publications';
+import { selectNews } from '../lib/news';
 
 const jsonLd = buildPersonJsonLd(profile, Astro.site?.href ?? 'https://simona-nistico.github.io');
 const featured = selectFeatured(publications);
+const news = selectNews(await getCollection('news'), 5);
 ---
 <BaseLayout
   title="Simona Nisticò – Explainable AI researcher, University of Calabria"
@@ -40,6 +44,8 @@ const featured = selectFeatured(publications);
     </div>
     <PublicationList items={featured} />
   </section>
+
+  <NewsList items={news} title="News" moreHref="/news/" />
 </BaseLayout>
 
 <style>

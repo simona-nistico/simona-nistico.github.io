@@ -36,6 +36,10 @@ export function checkHtml(html, path, { allowTodo = false } = {}) {
 
   if (!allowTodo && html.includes('TODO(Simona)')) errors.push('placeholder TODO(Simona) left in the page');
 
+  for (const section of root.querySelectorAll('[data-news-section]')) {
+    if (!section.querySelector('[data-news-item]')) errors.push('empty news section (data-news-section without items)');
+  }
+
   if (path === '/') {
     const ld = root.querySelectorAll('script[type="application/ld+json"]').map((s) => {
       try { return JSON.parse(s.text); } catch { return null; }

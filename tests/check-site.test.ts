@@ -73,4 +73,11 @@ describe('checkHtml', () => {
     expect(errors).toMatch(/Scholar/);
     expect(errors).toMatch(/publications/i);
   });
+
+  it('rejects an empty news section on any page', () => {
+    const empty = '<section data-news-section><h2>News</h2><ul></ul></section>';
+    const full = '<section data-news-section><h2>News</h2><ul><li data-news-item>x</li></ul></section>';
+    expect(checkHtml(page('/news/', { body: empty }), '/news/').join(' ')).toMatch(/news/i);
+    expect(checkHtml(page('/news/', { body: full }), '/news/')).toEqual([]);
+  });
 });
