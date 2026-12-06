@@ -1,9 +1,9 @@
-export type Service = {
-  organization: { name: string; note?: string; url?: string; urlLabel?: string; year: number }[];
-  programCommittees: { name: string; year: number }[];
-  reviewer: { venue: string; publisher?: string; since?: string }[];
-  editorial: { role: string; venue: string; since: string }[];
-};
+export interface Service {
+  organization: { name: string, note?: string, url?: string, urlLabel?: string, year: number }[]
+  programCommittees: { name: string, year: number }[]
+  reviewer: { venue: string, publisher?: string, since?: string }[]
+  editorial: { role: string, venue: string, since: string }[]
+}
 
 /** Program committees, reviewing and editorial roles: to be filled in by Simona. */
 export const service: Service = {
@@ -31,4 +31,4 @@ export const service: Service = {
   programCommittees: [],
   reviewer: [],
   editorial: [],
-};
+}

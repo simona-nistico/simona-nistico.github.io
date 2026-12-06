@@ -1,0 +1,61 @@
+/**
+ * Site configuration: name, role, links and home page settings.
+ * Content (bio, news, research lines, projects) lives in src/contents/.
+ */
+export const EnjuConfig: EnjuFolioConfig = {
+  title: 'Simona Nisticò – Explainable AI researcher, University of Calabria',
+  subTitle: 'Simona Nisticò',
+  siteShortName: 'Simona Nisticò',
+  description: 'Simona Nisticò, Post-doctoral Researcher at DIMES, University of Calabria, working on explainable AI, anomaly explanation and federated learning.',
+  siteUrl: 'https://simona-nistico.github.io',
+  cvFileLink: '/cv/Nistico_CV.pdf',
+  author: 'Simona Nisticò',
+  otherNames: ['S. Nisticò'],
+  homePage: {
+    name: 'Simona Nisticò, PhD',
+    picture: '/images/profile.jpg',
+    position: 'Post-doctoral Researcher @ DIMES, University of Calabria',
+    otherInfo: 'Member of AIDA Lab',
+    hobbies: [],
+    newsDateFormat: 'MMM, YYYY',
+    newsCutoffYears: 3,
+    maximumNewsItemsOnHome: 5,
+  },
+  metaInfo: {
+    personalDescription: 'Post-doctoral Researcher at the Department of Computer Engineering, Modelling, Electronics and Systems (DIMES), University of Calabria, working on explainable AI, anomaly explanation and federated learning.',
+    affiliation: 'University of Calabria',
+    alumniOf: ['University of Calabria'],
+    name: 'Simona Nisticò',
+    familyName: 'Nisticò',
+    givenName: 'Simona',
+    knowsAbout: [
+      'Explainable Artificial Intelligence',
+      'Outlier explanation',
+      'Explainable anomaly detection',
+      'Federated learning',
+      'Machine learning',
+      'Deep learning',
+      'Audio super-resolution',
+    ],
+    sameAs: [
+      'https://scholar.google.com/citations?user=-tgD5i8AAAAJ&hl=en',
+      'https://orcid.org/0000-0002-7386-2512',
+      'https://dblp.org/pid/240/9394.html',
+      'https://www.scopus.com/authid/detail.uri?authorId=57208836255',
+      'https://github.com/simona-nistico',
+      'https://www.linkedin.com/in/simona-nistic%C3%B2-950314176/',
+      'https://people.dimes.unical.it/simonanistico',
+    ],
+  },
+  socialLinks: {
+    googleScholar: 'https://scholar.google.com/citations?user=-tgD5i8AAAAJ&hl=en',
+    orcid: '0000-0002-7386-2512',
+    dblp: 'https://dblp.org/pid/240/9394.html',
+    scopus: 'https://www.scopus.com/authid/detail.uri?authorId=57208836255',
+    github: 'https://github.com/simona-nistico',
+    linkedin: 'https://www.linkedin.com/in/simona-nistic%C3%B2-950314176/',
+    email: 'simona.nistico@dimes.unical.it',
+    rss: false,
+  },
+  disableLlmstxt: true,
+}

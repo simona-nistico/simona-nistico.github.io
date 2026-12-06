@@ -1,21 +1,21 @@
-export type Course = {
-  name: string;
-  degree: string;
-  institution: string;
-  role: 'Instructor' | 'Teaching Assistant';
-  link?: string;
-  academicYears: string[];
-};
+export interface Course {
+  name: string
+  degree: string
+  institution: string
+  role: 'Instructor' | 'Teaching Assistant'
+  link?: string
+  academicYears: string[]
+}
 
-export type Supervision = {
-  bachelor: string;
-  master: string;
-  phd: { name: string; topic?: string; years?: string }[];
-};
+export interface Supervision {
+  bachelor: string
+  master: string
+  phd: { name: string, topic?: string, years?: string }[]
+}
 
-const DIMES = 'DIMES, University of Calabria';
+const DIMES = 'DIMES, University of Calabria'
 
-export const teaching: { courses: Course[]; supervision: Supervision } = {
+export const teaching: { courses: Course[], supervision: Supervision } = {
   courses: [
     {
       name: 'Elements of Computational Mathematics',
@@ -63,4 +63,4 @@ export const teaching: { courses: Course[]; supervision: Supervision } = {
     master: '8',
     phd: [{ name: 'Jamsher Bhanbhro', topic: 'Federated Learning' }],
   },
-};
+}

@@ -1,0 +1,40 @@
+---
+title: 'Explaining outliers and anomalies'
+authors:
+  - Fabrizio Angiulli
+  - Fabio Fassetti
+  - Luca Ferragina
+  - Simona Nisticò
+  - Luigi Palopoli
+date: 2025-01-02
+venue: 'Machine Learning 2024 · Information Systems Frontiers 2025 · Array 2025 · ADBIS 2022 · Discovery Science 2023'
+status: 'Ongoing'
+category: 'Explainable AI'
+github: 'https://github.com/AIDALab-DIMES/M2OE'
+abstract: >
+  Transformation-based explanations for single outliers and groups of outliers, and anomaly detectors that are explainable by design thanks to an ad-hoc loss.
+keywords:
+  - Outlier explanation
+  - Explainable anomaly detection
+  - Autoencoders
+  - Counterfactuals
+---
+
+## Outlier explanation
+
+This line of work introduces a new perspective on describing why a sample is an outlier, based on **transformation-based justifications**. Unlike methods that focus on subspaces or feature rankings, it gives users multifaceted explanations: the transformation shows how to modify the sample to remove what makes it anomalous, and applying it yields an example of a normal instance similar to the outlier. To capture different peculiarities of the analysed samples, the method generates diverse explanations for a single instance.
+
+The approach has been extended to **groups of outliers**, a less explored area, where a single transformation justifies all the outliers in a group. Since groups are not known in advance, outliers are grouped hierarchically according to explanation fitness.
+
+## Explainable anomaly detection
+
+I also develop anomaly detection systems that are **explainable by design** and help decision-makers act effectively. Explainability is embedded through an ad-hoc loss that guides the network to reconstruct normal features accurately while intentionally reconstructing poorly the features that make a sample anomalous, which then become the explanation.
+
+## Related publications
+
+- [Explaining outliers and anomalous groups via subspace density contrastive loss](/publications/#angiulli2024subspace), *Machine Learning*, 2024
+- [Adversarial Anomaly Explanation](/publications/#angiulli2025adversarial), *Information Systems Frontiers*, 2025
+- [Explaining anomalies through semi-supervised Autoencoders](/publications/#angiulli2025aexad), *Array*, 2025
+- [Explaining evolving outliers for uncovering key aspects of the green comparative advantage](/publications/#angiulli2025green), *Array*, 2025
+- [Counterfactuals explanations for outliers via subspaces density contrastive loss](/publications/#angiulli2023counterfactuals), *Discovery Science*, 2023
+- [Outlier explanation through masking models](/publications/#angiulli2022masking), *ADBIS*, 2022

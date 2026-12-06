@@ -1,6 +1,7 @@
 # Sito personale di Simona Nisticò
 
-Sito statico costruito con [Astro](https://astro.build) e pubblicato su GitHub Pages all'indirizzo
+Sito statico costruito con [Next.js](https://nextjs.org) a partire dal template
+[EnjuFolio](https://github.com/ZL-Asica/EnjuFolio) (licenza AGPL-3.0) e pubblicato su GitHub Pages all'indirizzo
 <https://simona-nistico.github.io/>. Ogni push sul branch `main` ricostruisce e pubblica il sito in automatico
 (workflow `Deploy to GitHub Pages`, circa due minuti).
 
@@ -9,20 +10,22 @@ si clicca sull'icona della matita (o su **Add file → Create new file**), si mo
 
 ## Aggiungere una news
 
-1. Aprire la cartella `src/content/news/`.
-2. Aprire una news esistente, per esempio `2025-05-postdoc.md`, e copiarne il contenuto.
-3. Cliccare su **Add file → Create new file** e chiamare il file con data e argomento, per esempio
-   `2026-12-best-paper.md`.
-4. Incollare e modificare:
-   - `date`: la data nel formato `AAAA-MM-GG`;
-   - `title`: una frase breve, mostrata al posto del testo se sotto la seconda riga `---` non si scrive nulla;
-   - `link` (facoltativo): indirizzo a cui collegare il titolo quando non c'è testo;
-   - `icon` (facoltativo): il nome di un'icona [Material Symbols](https://fonts.google.com/icons), per esempio
-     `article`, `event`, `work`, `school`;
-   - `precision: year` (facoltativo) per mostrare solo l'anno invece di mese e anno;
-   - `draft: true` (facoltativo) per salvare la news senza pubblicarla;
-   - sotto la seconda riga `---`, il testo della news. I link si scrivono così: `[testo](https://indirizzo)`.
-5. **Commit changes**. La homepage mostra le cinque news più recenti, la pagina News le mostra tutte.
+1. Aprire la cartella `src/contents/news/`.
+2. Cliccare su **Add file → Create new file** e chiamare il file con data e argomento, per esempio
+   `2026-12_best-paper.mdx` (l'estensione deve essere `.mdx`).
+3. Scrivere:
+
+   ```markdown
+   ---
+   date: 2026-12-01
+   ---
+
+   Received the best paper award at [Conference 2026](https://indirizzo-della-conferenza).
+   ```
+
+   La data va nel formato `AAAA-MM-GG`; sul sito compaiono solo mese e anno. I link si scrivono come
+   `[testo](https://indirizzo)`.
+4. **Commit changes**. La homepage mostra le cinque news più recenti degli ultimi tre anni.
 
 ## Aggiungere una pubblicazione
 
@@ -42,43 +45,56 @@ si clicca sull'icona della matita (o su **Add file → Create new file**), si mo
 
 1. Aprire la cartella `public/cv/`.
 2. **Add file → Upload files** e caricare il nuovo PDF con lo **stesso nome**, `Nistico_CV.pdf`.
-3. **Commit changes**. Il pulsante "Download CV" punta già a quel file.
+3. **Commit changes**. Il pulsante "Download CV" e la pagina CV puntano già a quel file.
+
+## Modificare le linee di ricerca
+
+Ogni linea di ricerca è un file in `src/contents/research/`. In cima al file, tra le due righe `---`:
+
+- `title`, `authors`, `venue` (dove sono uscite le pubblicazioni), `status`, `category`, `keywords`;
+- `abstract`: il riassunto mostrato nella lista e in testa alla pagina;
+- `date`: serve solo a ordinare le linee (la più recente per prima), non viene mostrata;
+- `github` (facoltativo): link al codice.
+
+Sotto, il testo della pagina con titoli `##`. Per citare un lavoro si collega la sua voce nella pagina
+Publications: `[titolo](/publications/#chiave-bibtex)`. Un test controlla che la chiave esista nel file BibTeX.
+
+I progetti funzionano allo stesso modo, in `src/contents/projects/`.
 
 ## Altri contenuti
 
 | Cosa | File |
 | --- | --- |
-| Nome, ruolo, contatti, link ai profili | `src/data/profile.ts` |
-| Temi di ricerca (homepage e pagina Research) | `src/data/research.ts` |
+| Nome, ruolo, foto, descrizione, link ai profili | `src/enju.config.ts` |
+| Testo di presentazione in homepage | `src/contents/About.mdx` |
 | Corsi e tesi seguite | `src/data/teaching.ts` |
 | Organizzazione eventi, PC, revisioni, ruoli editoriali | `src/data/service.ts` |
-| Studenti e proposte di tesi | `src/data/group.ts` |
-| Progetti | `src/data/projects.ts` |
-| Talk | `src/data/talks.ts` |
+| Foto profilo | `public/images/profile.jpg` |
 
 Le sezioni di Service senza voci non vengono mostrate.
 
 ## Vedere il sito in locale
 
-Serve Node.js 22.23 o successivo (con [nvm](https://github.com/nvm-sh/nvm): `nvm use`).
+Serve Node.js 22.23 o successivo (con [nvm](https://github.com/nvm-sh/nvm): `nvm use`) e pnpm, che si attiva con
+`corepack enable`.
 
 ```bash
-npm ci
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Il sito è su <http://localhost:4321/>. Altri comandi:
+Il sito è su <http://localhost:3000/>. Altri comandi:
 
-- `npm test`: test automatici;
-- `npm run build`: genera il sito in `dist/` ed esegue il controllo delle pagine (titoli, descrizioni, metadati
-  per i social, dati strutturati, nessun `TODO(Simona)` rimasto).
+- `pnpm test`: test automatici;
+- `pnpm build`: genera il sito in `out/` ed esegue il controllo delle pagine (titoli, descrizioni, metadati
+  per i social, dati strutturati, foto profilo presente una sola volta, nessun titolo numerato).
 
 ## Se la CI è rossa
 
 Su GitHub, nella scheda **Actions**, aprire l'esecuzione fallita e il passo in rosso:
 
-- **npm test**: un test non passa; il messaggio dice quale file e quale dato controllare.
-- **npm run build**: Astro non riesce a generare il sito (spesso un errore di sintassi in una news o nel file
+- **pnpm test**: un test non passa; il messaggio dice quale file e quale dato controllare.
+- **pnpm build**: Next.js non riesce a generare il sito (spesso un errore di sintassi in un file `.mdx` o nel file
   BibTeX, il messaggio indica il file) oppure il controllo delle pagine ha trovato un problema, segnalato con
   una riga che inizia con `✗` seguita dal percorso della pagina.
 - **Lighthouse**: una delle quattro valutazioni (prestazioni, accessibilità, buone pratiche, SEO) è sotto 90
@@ -86,3 +102,8 @@ Su GitHub, nella scheda **Actions**, aprire l'esecuzione fallita e il passo in r
 
 Finché la CI è rossa su una pull request conviene non unirla a `main`. Se il problema è su `main`, il sito
 pubblicato resta quello precedente fino alla correzione.
+
+## Licenza
+
+Il codice deriva da EnjuFolio ed è distribuito con la stessa licenza, AGPL-3.0 (file `LICENSE`). Il credito al
+template nel piè di pagina va mantenuto.

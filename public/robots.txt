@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://simona-nistico.github.io/sitemap-index.xml
