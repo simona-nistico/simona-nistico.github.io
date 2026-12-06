@@ -1,0 +1,87 @@
+<div class="app">
+    <app-navbar></app-navbar>
+
+
+    <main class="content">
+        <section class="section">
+            <div class="section-title">
+                <h3>Teaching activities</h3>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="grid two">
+                <div class="card">
+                    <h3>PhD Students</h3>
+                    <p class="muted">{{ teaching.supervision.summary }}</p>
+
+                    
+                    <ul class="list">
+                        <li *ngFor="let s of teaching.supervision.phdStudents">
+                        <span class="strong">{{ s.name }}</span>
+                        <span class="muted" *ngIf="s.years"> · {{ s.years }}</span>
+                        <div class="muted small" *ngIf="s.topic">{{ s.topic }}</div>
+                        </li>
+                    </ul>
+                    
+
+                </div>
+                <div class="card">
+                    <h3>Thesis supervision</h3>
+                    <p class="muted">
+                        I have co-supervised more than 10 Bachelor theses and 8 Master theses on Explainable AI, Audio Super-resolution and Machine learning in general.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero">
+            <div class="grid-one">
+                <div>
+                    <h3>Courses</h3>
+                        <p class="muted">
+                        Courses are grouped by academic year. Different basges are used if served as <b>Teacher (T)</b> or as <b>Teaching Assistant (TA)</b>.
+                        </p>
+
+                        <div class="legend">
+                        <span class="badge teacher">T</span>
+                        <span class="badge ta">TA</span>
+                        </div>
+                </div>
+            </div>
+
+            <section class="years">
+            <div class="year-block" *ngFor="let y of academicYears">
+                <div class="year-head">
+                <h3>{{ y }}</h3>
+                <div class="year-line"></div>
+                </div>
+
+                <div class="course-list">
+                <article class="card course" *ngFor="let c of coursesForYear(y)">
+                    <div class="course-top">
+                    <h4>{{ c.name }}</h4>
+                    <app-link-button [buttonlink]="c.clink"></app-link-button>
+                    <span class="badge" [class.teacher]="c.role === 'T'" [class.ta]="c.role === 'TA'">
+                        {{ c.role }}
+                    </span>
+
+                    </div>
+
+                    <div class="muted small">
+                    {{ c.degree }} · {{ c.institution }}
+                    </div>
+
+                    <div class="years-chip">
+                    <span class="pill ghost">Active in: {{ c.academicYears.join(', ') }}</span>
+                    </div>
+                </article>
+                </div>
+            </div>
+            </section>
+
+        </section>
+
+        
+    </main>
+</div>

@@ -1,0 +1,62 @@
+<div class="app">
+    <app-navbar></app-navbar>
+
+    <main class="content">
+
+    <div class="section" id="research-root">
+    <header class="page-head">
+        <h2>Research</h2>
+        <p class="muted">
+        My work focuses on explainability, anomaly understanding, privacy-preserving learning, and selected deep-learning
+        applications.
+        </p>
+    </header>
+
+    <div class="content-grid">
+        <!-- Left: research sections -->
+        <section class="sections">
+        <article
+            class="card section-card"
+            *ngFor="let f of research"
+            [attr.id]="f.id"
+            [class.active]="f.id === activeId"
+        >
+            <h3>{{ f.rfield }}</h3>
+            <p class="muted">{{ f.description }}</p>
+
+            <div *ngIf="f.subfield !== undefined">
+                <div *ngFor="let s of f.subfield">
+                    <h2>{{ s.rname }}</h2>
+                    <p class="muted">{{ s.description }}</p>
+                </div>
+            </div>
+        </article>
+        </section>
+
+        <!-- Right: interactive vertical progress bar -->
+        <aside class="rail" aria-label="Research navigation">
+        <div class="rail-shell">
+            <div class="rail-track" aria-hidden="true">
+            <div class="rail-fill" [style.height.%]="progress * 100"></div>
+            </div>
+
+            <nav class="rail-nav">
+            <button
+                type="button"
+                class="rail-item"
+                *ngFor="let f of research; let i = index"
+                (click)="scrollTo(f.id); activeId=f.id"
+                [class.active]="f.id === activeId"
+            >
+                <span class="marker" aria-hidden="true"></span>
+                <span class="label">{{ f.rfield }}</span>
+            </button>
+            </nav>
+        </div>
+        </aside>
+    </div>
+    </div>
+
+    </main>
+
+</div>
