@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { service } from '../data/service';
+import { serviceSections } from '../lib/service';
+
+const sections = serviceSections(service);
+---
+<BaseLayout
+  title="Service – Simona Nisticò"
+  description="Scientific service of Simona Nisticò: organisation of workshops on green-aware and cooperative AI, program committees, reviewing and editorial roles."
+>
+  <header class="hero">
+    <h1 class="page-title">Service</h1>
+    <p class="lead">Organisation of scientific events, program committees, reviewing and editorial activities.</p>
+  </header>
+
+  {sections.map((sec) => (
+    <section class="section" aria-labelledby={`${sec.id}-title`}>
+      <h2 class="section-title section-title--icon section-gap" id={`${sec.id}-title`}><Icon name={sec.icon} size={24} />{sec.title}</h2>
+      <ul class="list-card">
+        {sec.rows.map((r) => (
+          <li class="list-row">
+            <div class="list-row__main">
+              <p class="list-row__title">{r.title}</p>
+              {r.detail && <p class="card-text">{r.detail}</p>}
+            </div>
+            {r.url ? (
+              <a class="link-btn" href={r.url} rel="noopener"><Icon name="open_in_new" size={18} />{r.urlLabel}<span class="visually-hidden">: {r.title}</span></a>
+            ) : r.aside && <span class="row-aside">{r.aside}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { talks } from '../data/talks';
+import { publishedTalks } from '../lib/talks';
+import { profile } from '../data/profile';
+
+const list = publishedTalks(talks);
+const month = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<BaseLayout
+  title="Talks – Simona Nisticò"
+  description="Invited talks, seminars and conference presentations by Simona Nisticò on explainable AI and federated learning, with slides where available."
+>
+  <header class="hero">
+    <h1 class="page-title">Talks</h1>
+    <p class="lead">Invited talks, seminars and conference presentations, with slides where available.</p>
+  </header>
+
+  <section class="section" aria-labelledby="talks-title">
+    <h2 class="section-title section-title--icon section-gap" id="talks-title"><Icon name="mic" size={24} />Recent talks</h2>
+    {list.length > 0 ? (
+      <ul class="list-card">
+        {list.map((t) => (
+          <li class="list-row">
+            <time class="row-aside talk-date" datetime={t.date.toISOString().slice(0, 10)}>{month.format(t.date)}</time>
+            <div class="list-row__main">
+              <p class="list-row__title">{t.title}</p>
+              <p class="card-text">{[t.event, t.location].filter(Boolean).join(', ')}</p>
+            </div>
+            {t.slides && <a class="link-btn" href={t.slides}><Icon name="slideshow" size={18} />Slides<span class="visually-hidden">: {t.title}</span></a>}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="card empty-note">
+        Talks will be listed here. To invite me for a seminar, write to <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+      </p>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .talk-date { flex: 0 0 88px; }
+  .empty-note { color: var(--color-muted); }
+</style>
