@@ -46,3 +46,6 @@ Thumbs.db
 .angular/
 .DS_Store
 .superpowers/
+
+# Astro
+.astro/

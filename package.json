@@ -1,48 +1,23 @@
 {
-  "name": "simona-nistico",
-  "version": "0.0.0",
+  "name": "simona-nistico-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
   "engines": {
-    "node": "22.2.x",
-    "npm": ">=10.0.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "gh-build": "ng build && touch dist/.nojekyll",
-    "gh-deploy": "npx angular-cli-ghpages --dir=dist/ --no-silent"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run --passWithNoTests"
   },
-  "private": true,
   "dependencies": {
-    "@angular/animations": "^18.2.0",
-    "@angular/common": "^18.2.0",
-    "@angular/compiler": "^18.2.0",
-    "@angular/core": "^18.2.0",
-    "@angular/forms": "^18.2.0",
-    "@angular/platform-browser": "^18.2.0",
-    "@angular/platform-browser-dynamic": "^18.2.0",
-    "@angular/router": "^18.2.0",
-    "angular-gtag": "^1.0.4",
-    "gh-pages": "^6.3.0",
-    "rxjs": "^7.8.1",
-    "tslib": "^2.8.1",
-    "zone.js": "^0.14.10"
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.14"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^18.2.12",
-    "@angular/cli": "^18.2.12",
-    "@angular/compiler-cli": "^18.2.0",
-    "@types/jasmine": "^5.1.4",
-    "@types/node": "^22.2.0",
-    "angular-cli-ghpages": "^2.0.3",
-    "jasmine-core": "^5.4.0",
-    "karma": "^6.4.4",
-    "karma-chrome-launcher": "^3.2.0",
-    "karma-coverage": "^2.2.1",
-    "karma-jasmine": "^5.1.0",
-    "karma-jasmine-html-reporter": "^2.1.0",
-    "typescript": "~5.5.4"
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
   }
 }
