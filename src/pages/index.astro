@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile';
+import { buildPersonJsonLd } from '../lib/jsonld';
+const jsonLd = buildPersonJsonLd(profile, Astro.site?.href ?? 'https://simona-nistico.github.io');
 ---
-<BaseLayout title="Simona Nisticò – Explainable AI researcher, University of Calabria" description="Simona Nisticò, Post-doctoral Researcher at DIMES, University of Calabria, working on explainable AI, anomaly explanation and federated learning.">
+<BaseLayout title="Simona Nisticò – Explainable AI researcher, University of Calabria" description="Simona Nisticò, Post-doctoral Researcher at DIMES, University of Calabria, working on explainable AI, anomaly explanation and federated learning." jsonLd={jsonLd}>
   <section class="hero">
     <h1 class="eyebrow">Research</h1>
     <p class="statement">{profile.researchStatement}</p>

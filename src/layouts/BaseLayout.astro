@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SeoHead from '../components/SeoHead.astro';
 import { profile } from '../data/profile';
 import { CV_PATH } from '../data/links';
 import { currentNavId } from '../data/nav';
@@ -13,8 +14,9 @@ export interface Props {
   description: string;
   image?: string;
   noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
 }
-const { title } = Astro.props;
+const { title, description, image, noindex, jsonLd } = Astro.props;
 const current = currentNavId(Astro.url.pathname);
 ---
 <!doctype html>
@@ -24,6 +26,7 @@ const current = currentNavId(Astro.url.pathname);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <link rel="icon" href="/favicon.ico" />
+    <SeoHead title={title} description={description} image={image} noindex={noindex} jsonLd={jsonLd} />
     <slot name="head" />
   </head>
   <body>

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-site.mjs",
     "preview": "astro preview",
     "test": "vitest run --passWithNoTests"
   },
@@ -19,6 +19,7 @@
     "astro": "7.4.14"
   },
   "devDependencies": {
+    "node-html-parser": "9.0.7",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
   }
