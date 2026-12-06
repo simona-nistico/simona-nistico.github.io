@@ -5,8 +5,9 @@ import type { Publication, PublicationType } from '../lib/bibtex';
 interface Props {
   pub: Publication;
   headingLevel?: 'h2' | 'h3';
+  showYear?: boolean;
 }
-const { pub, headingLevel: Heading = 'h3' } = Astro.props;
+const { pub, headingLevel: Heading = 'h3', showYear = false } = Astro.props;
 
 const TYPE_ICON: Record<PublicationType, string> = {
   Journal: 'article',
@@ -23,11 +24,10 @@ const links = [
 const isMe = (a: string) => a.includes('Nisticò');
 const search = [pub.title, pub.venue, ...pub.authors].join(' ').toLowerCase();
 ---
-<article class="card pub" data-pub data-type={pub.type} data-year={pub.year} data-search={search}>
+<article class="card pub" id={pub.key} data-pub data-type={pub.type} data-year={pub.year} data-search={search}>
   <p class="card-meta">
-    <span><Icon name={TYPE_ICON[pub.type]} size={18} />{pub.type}</span>
+    <span><Icon name={TYPE_ICON[pub.type]} size={18} />{pub.type}{showYear && ` · ${pub.year}`}</span>
     {pub.featured && <span class="badge"><Icon name="star" size={16} />Featured</span>}
-    <span class="pub-year">{pub.year}</span>
   </p>
   <Heading class="card-title">{pub.title}</Heading>
   <p class="card-text pub-authors">
@@ -57,7 +57,7 @@ const search = [pub.title, pub.venue, ...pub.authors].join(' ').toLowerCase();
 <style>
   .pub .pub-authors { margin-bottom: var(--space-3); }
   .pub .me { color: var(--color-text); font-weight: 600; }
-  .pub-year { display: none !important; }
+  .pub { scroll-margin-top: 96px; }
   .pub-actions:empty { display: none; }
   .bibtex { margin-top: var(--space-2); }
   .bibtex summary { list-style: none; cursor: pointer; width: fit-content; }

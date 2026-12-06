@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { researchLead, researchThemes } from '../data/research';
+---
+<BaseLayout
+  title="Research – Simona Nisticò"
+  description="Research of Simona Nisticò: explainable AI, outlier and anomaly explanation, federated learning robustness and sustainability, audio super-resolution."
+>
+  <header class="hero">
+    <h1 class="page-title">Research</h1>
+    <p class="lead">{researchLead}</p>
+    <nav class="toc" aria-label="On this page">
+      {researchThemes.map((t) => (
+        <a class="link-btn" href={`#${t.id}`}><Icon name={t.icon} size={18} />{t.label}</a>
+      ))}
+    </nav>
+  </header>
+
+  {researchThemes.map((t) => (
+    <section class="section theme" id={t.id} aria-labelledby={`${t.id}-title`}>
+      <h2 class="section-title section-title--icon" id={`${t.id}-title`}><Icon name={t.icon} size={24} />{t.label}</h2>
+      {t.intro && <p class="lead theme-intro">{t.intro}</p>}
+      <div class:list={['grid', t.topics.length > 1 && 'topic-grid']}>
+        {t.topics.map((topic) => (
+          <article class="card topic">
+            {t.topics.length > 1 && <h3 class="card-title">{topic.title}</h3>}
+            <p class="card-text">{topic.text}</p>
+            {topic.paper && (
+              <a class="link-btn" href={`/publications/#${topic.paper.key}`}><Icon name="article" size={18} />{topic.paper.label}</a>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .toc { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+  .theme { scroll-margin-top: 96px; }
+  .theme .section-title { margin-bottom: var(--space-2); }
+  .theme-intro { margin-bottom: var(--space-4); }
+  .topic-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .topic { display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; }
+  .topic .card-title { margin-bottom: 0; }
+  .topic .link-btn { margin-top: auto; height: auto; min-height: 36px; padding-block: 6px; }
+</style>

@@ -64,7 +64,7 @@ const years = [...new Set(items.map((p) => p.year))];
   </div>
 ) : (
   <div class="stack" data-pub-list>
-    {items.map((pub) => <PublicationItem pub={pub} />)}
+    {items.map((pub) => <PublicationItem pub={pub} showYear />)}
   </div>
 )}
 
