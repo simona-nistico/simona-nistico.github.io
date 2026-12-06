@@ -27,6 +27,24 @@ const current = currentNavId(Astro.url.pathname);
     <title>{title}</title>
     <link rel="icon" href="/favicon.ico" />
     <SeoHead title={title} description={description} image={image} noindex={noindex} jsonLd={jsonLd} />
+    <!-- Google Analytics, as on the previous site, loaded after the page so it does not block rendering.
+         Consent banner or cookie-less analytics still to be decided. -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-R85RE5P8HN');
+      addEventListener('load', function () {
+        var load = function () {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-R85RE5P8HN';
+          document.head.appendChild(s);
+        };
+        if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 });
+        else setTimeout(load, 2000);
+      });
+    </script>
     <slot name="head" />
   </head>
   <body>
