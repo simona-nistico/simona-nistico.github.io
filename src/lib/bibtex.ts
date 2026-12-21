@@ -10,6 +10,7 @@ export interface Publication {
   year: number
   type: PublicationType
   doi?: string
+  url?: string
   pdf?: string
   code?: string
   slides?: string
@@ -144,6 +145,7 @@ export function parsePublications(bib: string): Publication[] {
       year,
       type,
       doi: tags.doi || undefined,
+      url: tags.url || undefined,
       pdf: tags.pdf || undefined,
       code: tags.code || undefined,
       slides: tags.slides || undefined,

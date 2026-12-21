@@ -46,6 +46,10 @@ describe('parsePublications', () => {
     expect(types).toEqual(['Book Chapter', 'Preprint'])
   })
 
+  it('reads the url field', () => {
+    expect(parsePublications('@article{a, title={T}, year={2025}, url={https://x.it/a}}')[0].url).toBe('https://x.it/a')
+  })
+
   it('leaves optional links undefined when missing', () => {
     const [p] = parsePublications(conf)
     expect(p.doi).toBeUndefined()
