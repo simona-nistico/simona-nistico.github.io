@@ -2,13 +2,15 @@ import { afterNextRender, Component, inject } from '@angular/core'
 import { Router, RouterOutlet } from '@angular/router'
 import { ContentStore } from './core/content-store'
 import { ThemeService } from './core/theme.service'
+import { SiteHeader } from './shared/site-header'
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, SiteHeader],
   template: `
     <a class="skip" href="#main" (click)="$event.preventDefault(); main.focus()">Skip to content</a>
     <div class="wrap">
+      <app-site-header />
       <main id="main" #main tabindex="-1"><router-outlet /></main>
     </div>
   `,

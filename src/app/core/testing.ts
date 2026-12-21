@@ -1,4 +1,7 @@
+import { EnvironmentProviders, Provider } from '@angular/core'
+import { provideRouter, Routes } from '@angular/router'
 import { ContentGateway } from './content-gateway'
+import { SNAPSHOT } from './content-store'
 
 /** In-memory gateway for the specs: records writes and lets a test push data or errors. */
 export class FakeGateway extends ContentGateway {
@@ -37,4 +40,9 @@ export class FakeGateway extends ContentGateway {
   }
 
   newId(): string { return 'new-id' }
+}
+
+/** Providers every component spec needs: a fake database, given content and an empty router. */
+export function provideContent(content: unknown, routes: Routes = []): (Provider | EnvironmentProviders)[] {
+  return [provideRouter(routes), { provide: ContentGateway, useClass: FakeGateway }, { provide: SNAPSHOT, useValue: content }]
 }
