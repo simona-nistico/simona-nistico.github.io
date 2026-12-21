@@ -81,8 +81,7 @@ function stripNonEntries(bib: string): string {
   let out = ''
   let i = 0
   const re = /@(?:comment|preamble)\s*[{(]/gi
-  let m: RegExpExecArray | null
-  while ((m = re.exec(bib)) !== null) {
+  for (let m = re.exec(bib); m; m = re.exec(bib)) {
     out += bib.slice(i, m.index)
     let depth = 1
     let j = re.lastIndex
