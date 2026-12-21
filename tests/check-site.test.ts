@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkHtml } from '../scripts/check-site.mjs'
+import { checkHtml, missingPages } from '../scripts/check-site.mjs'
 
 const SITE = 'https://simona-nistico.github.io'
 const person = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', 'name': 'Simona Nisticò' })
@@ -13,7 +13,7 @@ function page(path: string, o: Opts = {}): string {
     lang = 'en',
     og = true,
     twitter = 'summary_large_image',
-    body = '<p>Simona Nisticò</p>',
+    body = '<h1>Teaching</h1><p>Simona Nisticò</p>',
     jsonld = false,
   } = o
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${title}</title>
@@ -23,7 +23,7 @@ ${og ? `<meta property="og:title" content="t"><meta property="og:description" co
 ${jsonld ? `<script type="application/ld+json">${person}</script>` : ''}</head><body>${body}</body></html>`
 }
 
-const homeBody = `<p>Simona Nisticò</p>
+const homeBody = `<h1>Simona Nisticò</h1>
 <img src="/images/profile.jpg" alt="Simona Nisticò's avatar">
 <a href="https://scholar.google.com/citations?user=x">Scholar</a><a href="https://orcid.org/0000">ORCID</a><a href="https://dblp.org/pid/1">DBLP</a>
 <article data-pub>a</article><article data-pub>b</article><article data-pub>c</article>`
@@ -67,18 +67,41 @@ describe('checkHtml', () => {
     expect(checkHtml(page('/teaching/', { body: '<p>TODO(Simona) bio</p>' }), '/teaching/').join()).toMatch(/TODO/)
   })
 
-  it('requires the Person JSON-LD, profile links and three publications on the home page', () => {
-    const errors = checkHtml(page('/', { body: '<p>Simona Nisticò</p><article data-pub>a</article>' }), '/').join('\n')
+  it('requires the name and the Person JSON-LD on the home page', () => {
+    const errors = checkHtml(page('/', { title: 'Home', body: '<h1>Hello</h1>' }), '/').join('\n')
     expect(errors).toMatch(/JSON-LD/)
-    expect(errors).toMatch(/Scholar/)
-    expect(errors).toMatch(/publications/i)
+    expect(errors).toMatch(/Simona Nisticò/)
+  })
+
+  it('does not block a deploy over choices made in the admin area', () => {
+    const body = '<h1>Simona Nisticò</h1><article data-pub>one selected work, no profiles, no photo</article>'
+    expect(checkHtml(page('/', { body, jsonld: true }), '/')).toEqual([])
+  })
+
+  it('requires exactly one h1', () => {
+    expect(checkHtml(page('/teaching/', { body: '<p>x</p>' }), '/teaching/').join()).toMatch(/h1/)
+    expect(checkHtml(page('/teaching/', { body: '<h1>a</h1><h1>b</h1>' }), '/teaching/').join()).toMatch(/h1/)
+  })
+
+  it('rejects placeholders in the visible text, not brackets in general', () => {
+    for (const bad of ['[N]', '[H]', '[years]', '[Your role]', '[Conference name, acronym]']) {
+      expect(checkHtml(page('/service/', { body: `<h1>a</h1><p>x ${bad}</p>` }), '/service/').join(), bad).toMatch(/placeholder/)
+    }
+    for (const fine of ['[Re] Replication study', 'interval [0, 1]']) {
+      expect(checkHtml(page('/service/', { body: `<h1>a</h1><p>${fine}</p>` }), '/service/'), fine).toEqual([])
+    }
+  })
+
+  it('leaves publication titles alone', () => {
+    const body = '<h1>a</h1><article data-pub><h3>3.5 billion rows: learning on [N] nodes</h3></article>'
+    expect(checkHtml(page('/publications/', { body }), '/publications/')).toEqual([])
   })
 
   it('rejects an empty news section on any page', () => {
     const empty = '<section data-news-section><h2>News</h2><ul></ul></section>'
     const full = '<section data-news-section><h2>News</h2><ul><li data-news-item>x</li></ul></section>'
-    expect(checkHtml(page('/news/', { body: empty }), '/news/').join(' ')).toMatch(/news/i)
-    expect(checkHtml(page('/news/', { body: full }), '/news/')).toEqual([])
+    expect(checkHtml(page('/news/', { body: `<h1>a</h1>${empty}` }), '/news/').join(' ')).toMatch(/news/i)
+    expect(checkHtml(page('/news/', { body: `<h1>a</h1>${full}` }), '/news/')).toEqual([])
   })
 
   it('rejects a home page that shows the profile photo twice', () => {
@@ -92,6 +115,13 @@ describe('checkHtml', () => {
     const toc = '<nav aria-label="Table of contents"><a href="#1-2">1.2 Methods</a></nav>'
     expect(checkHtml(page('/research/x/', { body: heading }), '/research/x/').join(' ')).toMatch(/numbered/)
     expect(checkHtml(page('/research/x/', { body: toc }), '/research/x/').join(' ')).toMatch(/numbered/)
-    expect(checkHtml(page('/research/x/', { body: '<h2>2024 in review</h2><a href="#1">Overview</a>' }), '/research/x/')).toEqual([])
+    expect(checkHtml(page('/research/x/', { body: '<h1>a</h1><h2>2024 in review</h2><a href="#1">Overview</a>' }), '/research/x/')).toEqual([])
+  })
+})
+
+describe('missingPages', () => {
+  it('names the public pages that were not built', () => {
+    expect(missingPages(['/', '/publications/', '/service/', '/teaching/'])).toEqual([])
+    expect(missingPages(['/', '/service/'])).toEqual(['/publications/', '/teaching/'])
   })
 })

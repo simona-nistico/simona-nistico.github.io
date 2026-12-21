@@ -51,7 +51,10 @@ import { PublicationList } from '../../shared/publication-list'
     .tabs button:hover { background: var(--lilac); }
     .tabs button[aria-pressed='true'] { background: var(--marker); }
     .tabs button:focus-visible { outline-offset: -5px; }
-    @media (max-width: 700px) { .tabs button { font-size: 16px; padding-inline: 12px; } }
+    @media (max-width: 700px) {
+      .head { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .tabs button { padding-inline: 12px; font-size: 16px; }
+    }
   `,
 })
 export class Publications {

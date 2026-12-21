@@ -12,7 +12,7 @@
     "seed": "tsx scripts/seed.ts",
     "content": "tsx scripts/fetch-content.ts",
     "dev": "tsx scripts/fetch-content.ts && ng serve",
-    "build": "tsx scripts/fetch-content.ts && ng build",
+    "build": "tsx scripts/fetch-content.ts && ng build && node scripts/postbuild.mjs && node scripts/check-site.mjs",
     "test:logic": "vitest run",
     "test:ui": "tsx scripts/fetch-content.ts && ng test --watch=false",
     "typecheck": "tsx scripts/fetch-content.ts && ngc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json",

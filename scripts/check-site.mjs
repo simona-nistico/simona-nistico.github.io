@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build-time HTML checks for every page in out/ (SEO metadata, placeholders, home content).
+// Build-time HTML checks for every page in out/ (SEO metadata, headings, placeholders).
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -36,6 +36,15 @@ export function checkHtml(html, path, { allowTodo = false } = {}) {
 
   if (!allowTodo && html.includes('TODO(Simona)')) { errors.push('placeholder TODO(Simona) left in the page') }
 
+  const h1 = root.querySelectorAll('h1').length
+  if (h1 !== 1) { errors.push(`the page must have exactly one h1 (found ${h1})`) }
+
+  // Titles of publications are quoted as they are: the checks on our own text do not apply to them.
+  for (const pub of root.querySelectorAll('[data-pub]')) { pub.set_content('') }
+
+  const placeholder = /\[(?:N|H|years|Your role|[A-Z][a-z]+ name[^\]]*)\]/.exec(root.querySelector('body')?.text ?? '')
+  if (placeholder) { errors.push(`placeholder ${placeholder[0]} left in the page`) }
+
   const numbered = /^\d+(?:\.\d+)*\.\s|^\d+(?:\.\d+)+\s/
   for (const el of root.querySelectorAll('h1, h2, h3, h4, h5, h6, a[href^="#"]')) {
     const text = el.text.trim()
@@ -53,16 +62,14 @@ export function checkHtml(html, path, { allowTodo = false } = {}) {
     })
     if (!ld.some(d => d && d['@type'] === 'Person')) { errors.push('home: missing Person JSON-LD') }
     if (!root.text.includes('Simona Nisticò')) { errors.push('home: name "Simona Nisticò" not in the page') }
-    const hrefs = root.querySelectorAll('a').map(a => a.getAttribute('href') ?? '')
-    for (const [label, host] of [['Scholar', 'scholar.google.com'], ['ORCID', 'orcid.org'], ['DBLP', 'dblp.org']]) {
-      if (!hrefs.some(h => h.includes(host))) { errors.push(`home: missing link to ${label}`) }
-    }
-    if (root.querySelectorAll('[data-pub]').length < 3) { errors.push('home: fewer than 3 publications') }
     const photos = root.querySelectorAll('img').filter(img => (img.getAttribute('src') ?? '').includes('profile'))
-    if (photos.length !== 1) { errors.push(`home: the profile photo must appear exactly once (found ${photos.length})`) }
+    if (photos.length > 1) { errors.push(`home: the profile photo must appear once (found ${photos.length})`) }
   }
   return errors
 }
+
+const PAGES = ['/', '/publications/', '/service/', '/teaching/']
+export const missingPages = built => PAGES.filter(p => !built.includes(p))
 
 function htmlFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -83,8 +90,11 @@ export function pathFor(file, distDir) {
 function main() {
   const distDir = fileURLToPath(new URL('../out', import.meta.url))
   const allowTodo = process.argv.includes('--allow-todo')
-  let failed = 0
-  for (const file of htmlFiles(distDir)) {
+  const files = htmlFiles(distDir)
+  const missing = missingPages(files.map(f => pathFor(f, distDir)))
+  for (const p of missing) { console.error(`✗ ${p}: page not built`) }
+  let failed = missing.length
+  for (const file of files) {
     const html = readFileSync(file, 'utf8')
     if (/http-equiv="refresh"/i.test(html)) { continue } // redirect stubs
     const path = pathFor(file, distDir)

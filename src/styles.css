@@ -1,3 +1,65 @@
+/* System fonts given the proportions of ours, so the text does not move when the web fonts arrive. */
+@font-face {
+  font-family: 'Head Fallback';
+  font-weight: 700;
+  font-style: normal;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold');
+  size-adjust: 101.9%;
+  ascent-override: 93.2%;
+  descent-override: 24.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Head Fallback';
+  font-weight: 800;
+  font-style: normal;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold');
+  size-adjust: 103.2%;
+  ascent-override: 90.3%;
+  descent-override: 26.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Hand Fallback';
+  font-weight: 700;
+  font-style: normal;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold');
+  size-adjust: 71.2%;
+  ascent-override: 135.3%;
+  descent-override: 40.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Body Fallback';
+  font-weight: 400;
+  font-style: normal;
+  src: local('Georgia');
+  size-adjust: 107.4%;
+  ascent-override: 108.6%;
+  descent-override: 31.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Body Fallback';
+  font-weight: 400;
+  font-style: italic;
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  size-adjust: 98.9%;
+  ascent-override: 120.0%;
+  descent-override: 31.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Body Fallback 2';
+  font-weight: 400;
+  font-style: normal;
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif');
+  size-adjust: 118.2%;
+  ascent-override: 98.7%;
+  descent-override: 28.2%;
+  line-gap-override: 0%;
+}
+
 :root {
   --paper: #FBFBFF;
   --grid: #DCE0F5;
@@ -11,9 +73,9 @@
   --circle: #E5484D;
   --white: #FFFFFF;
   --dash: #9BA2CC;
-  --font-head: 'Bricolage Grotesque', sans-serif;
-  --font-body: Literata, serif;
-  --font-hand: Caveat, cursive;
+  --font-head: 'Bricolage Grotesque', 'Head Fallback', sans-serif;
+  --font-body: Literata, 'Body Fallback', 'Body Fallback 2', serif;
+  --font-hand: Caveat, 'Hand Fallback', cursive;
   --maxw: 1200px;
   --pad: 40px;
 }
