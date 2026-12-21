@@ -80,3 +80,6 @@ Thumbs.db
 .claude/launch.json
 .lighthouseci/
 out/
+
+# Build-time content snapshot
+/src/generated/

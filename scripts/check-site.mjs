@@ -36,7 +36,7 @@ export function checkHtml(html, path, { allowTodo = false } = {}) {
 
   if (!allowTodo && html.includes('TODO(Simona)')) { errors.push('placeholder TODO(Simona) left in the page') }
 
-  const numbered = /^\d+(\.\d+)*\.\s|^\d+(\.\d+)+\s/
+  const numbered = /^\d+(?:\.\d+)*\.\s|^\d+(?:\.\d+)+\s/
   for (const el of root.querySelectorAll('h1, h2, h3, h4, h5, h6, a[href^="#"]')) {
     const text = el.text.trim()
     if (numbered.test(text)) { errors.push(`numbered section heading or link "${text.slice(0, 40)}"`) }
