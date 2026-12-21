@@ -10,6 +10,8 @@
   },
   "scripts": {
     "seed": "tsx scripts/seed.ts",
+    "seed:upload": "tsx scripts/upload-seed.ts",
+    "check:rules": "tsx scripts/check-rules.ts",
     "content": "tsx scripts/fetch-content.ts",
     "dev": "tsx scripts/fetch-content.ts && ng serve",
     "build": "tsx scripts/fetch-content.ts && ng build && node scripts/postbuild.mjs && node scripts/check-site.mjs",
