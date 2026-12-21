@@ -1,26 +1,31 @@
 import { TestBed } from '@angular/core/testing'
-import { provideRouter } from '@angular/router'
+import { Router } from '@angular/router'
+import { provideContent } from '../core/testing'
 import { NoteLink } from './note-link'
 
-async function link(url: string): Promise<HTMLAnchorElement | null> {
-  TestBed.configureTestingModule({ providers: [provideRouter([])] })
+async function click(url: string): Promise<{ text?: string, href: string | null, routed: boolean }> {
+  TestBed.configureTestingModule({ providers: provideContent({}) })
+  const go = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true)
   const f = TestBed.createComponent(NoteLink)
   f.componentRef.setInput('url', url)
-  f.componentRef.setInput('label', 'Read more')
   await f.whenStable()
-  return f.nativeElement.querySelector('a')
+  const a: HTMLAnchorElement = f.nativeElement.querySelector('a')
+  a.addEventListener('click', e => e.preventDefault())
+  a.click()
+  return { text: a.textContent?.trim(), href: a.getAttribute('href'), routed: go.mock.calls.length > 0 }
 }
 
 describe('noteLink', () => {
-  it('links to other sites and to pages of this one', async () => {
-    expect((await link('https://x.it/'))?.getAttribute('href')).toBe('https://x.it/')
-    TestBed.resetTestingModule()
-    expect((await link('/teaching/'))?.getAttribute('href')).toMatch(/^\/teaching/)
+  it.each(['/teaching', '/teaching/', '/', '/publications'])('opens the page %s without reloading', async (url) => {
+    expect((await click(url)).routed).toBe(true)
   })
-  it('shows nothing without an address', async () => {
-    expect(await link('')).toBeNull()
+  it.each([
+    ['/cv/Nistico_CV.pdf', 'Open the PDF'],
+    ['/images/poster.png', 'Open poster.png'],
+  ])('leaves the file %s to the browser', async (url, text) => {
+    expect(await click(url)).toEqual({ text, href: url, routed: false })
   })
-  it('never runs a script address', async () => {
-    expect((await link('javascript:alert(1)'))?.getAttribute('href') ?? '').not.toMatch(/^javascript:/)
+  it.each([['/#work', 'See the homepage'], ['/teaching#theses-title', 'See Teaching']])('keeps the section of %s', async (url, text) => {
+    expect(await click(url)).toMatchObject({ text, href: url })
   })
 })

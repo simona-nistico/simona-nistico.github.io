@@ -39,9 +39,33 @@ Su GitHub aprire la cartella `public/images/` (foto, `profile.jpg`) o `public/cv
 **Add file → Upload files**, caricare un file con lo **stesso nome** e premere **Commit changes**. Il sito si aggiorna
 in pochi minuti.
 
+## Vedere il sito in locale
+
+Serve Node.js 22.23 o successivo (con [nvm](https://github.com/nvm-sh/nvm): `nvm use`) e pnpm, che si attiva con
+`corepack enable`. Poi:
+
+```bash
+pnpm install
+```
+
+```bash
+pnpm dev
+```
+
+Il sito è su <http://localhost:4200/>.
+
+| Comando | Cosa fa |
+| --- | --- |
+| `pnpm test:logic` | prova la logica e gli script |
+| `pnpm test:ui` | prova le pagine e l'area admin |
+| `pnpm typecheck`, `pnpm lint` | controlla il codice |
+| `pnpm build` | genera il sito in `out/` e ne controlla le pagine |
+| `pnpm seed` | rigenera `src/data/seed.json` dai file di `src/data` e `src/contents` |
+
 ## Configurare Firebase la prima volta
 
-Basta il piano gratuito (Spark), senza carta di credito. I nomi dei menu possono cambiare leggermente.
+Prima serve il sito in locale (sezione precedente). Basta il piano gratuito (Spark), senza carta di credito.
+I nomi dei menu possono cambiare leggermente.
 
 1. **Progetto.** Su <https://console.firebase.google.com> creare un progetto. Google Analytics non serve.
 2. **Database.** Aprire **Firestore Database → Create database**, scegliere una posizione in Europa e la modalità
@@ -84,34 +108,41 @@ Basta il piano gratuito (Spark), senza carta di credito. I nomi dei menu possono
 
    Se il database ha già dei contenuti il comando si ferma, per non cancellare le modifiche fatte da `/admin`.
 
-## Prima di pubblicare questa versione
+10. **Messa online.** Le modifiche a `src/firebase.config.ts` e `firestore.rules` valgono solo su questo computer
+    finché non arrivano su GitHub. Seguire la sezione qui sotto.
 
-- **Revocare il vecchio token di GitHub** salvato nell'indirizzo del repository su questo computer e accedere in un
-  altro modo (per esempio `gh auth login`): chi lo legge può modificare i repository.
-- Su GitHub, in **Settings → Pages**, la sorgente deve essere **GitHub Actions**.
+## Mettere online questa versione
 
-## Vedere il sito in locale
+1. **Revocare il vecchio token di GitHub** salvato nell'indirizzo del repository su questo computer: chi lo legge può
+   modificare i repository. Si fa su GitHub, in **Settings → Developer settings → Personal access tokens**. Poi
+   toglierlo dall'indirizzo:
 
-Serve Node.js 22.23 o successivo (con [nvm](https://github.com/nvm-sh/nvm): `nvm use`) e pnpm, che si attiva con
-`corepack enable`. Poi:
+   ```bash
+   git remote set-url origin https://github.com/simona-nistico/simona-nistico.github.io.git
+   ```
 
-```bash
-pnpm install
-```
+   e accedere in un altro modo, per esempio con [GitHub CLI](https://cli.github.com):
 
-```bash
-pnpm dev
-```
+   ```bash
+   gh auth login
+   ```
 
-Il sito è su <http://localhost:4200/>.
+2. Su GitHub, in **Settings → Pages**, controllare che la sorgente sia **GitHub Actions**.
+3. Salvare la configurazione in un commit:
 
-| Comando | Cosa fa |
-| --- | --- |
-| `pnpm test:logic` | prova la logica e gli script |
-| `pnpm test:ui` | prova le pagine e l'area admin |
-| `pnpm typecheck`, `pnpm lint` | controlla il codice |
-| `pnpm build` | genera il sito in `out/` e ne controlla le pagine |
-| `pnpm seed` | rigenera `src/data/seed.json` dai file di `src/data` e `src/contents` |
+   ```bash
+   git commit -m "Configure Firebase" src/firebase.config.ts firestore.rules
+   ```
+
+4. Pubblicare il branch:
+
+   ```bash
+   git push -u origin quaderno
+   ```
+
+5. Su GitHub aprire una pull request da `quaderno` a `main`, aspettare che i controlli siano verdi e unirla.
+6. Quando **Deploy to GitHub Pages** ha finito (scheda **Actions**), aprire
+   <https://simona-nistico.github.io/admin> e accedere.
 
 ## Se qualcosa non va
 

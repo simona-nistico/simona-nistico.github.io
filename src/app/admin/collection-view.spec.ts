@@ -96,4 +96,50 @@ describe('collectionView', () => {
       for (const key of Object.keys(entry[0] ?? {})) { expect(covered, `${name}.${key}`).toContain(key) }
     }
   })
+  it('keeps both entries when two are added in a row', async () => {
+    const { f, el, db } = await view('topics')
+    let n = 0
+    db.newId = () => `id-${++n}`
+    for (const label of ['First', 'Second']) {
+      button(el, 'New topic').click()
+      await f.whenStable()
+      expect((field(el, 'label') as HTMLInputElement).value).toBe('')
+      type(field(el, 'label'), label)
+      await submit(f)
+      expect(el.querySelector('form')).toBeNull()
+      expect([...el.querySelectorAll('[role=status]')].map(s => s.textContent?.trim())).toContain('Saved')
+    }
+    expect(db.writes.map(w => [w.path, (w.data as { label: string }).label])).toEqual([['topics/id-1', 'First'], ['topics/id-2', 'Second']])
+  })
+  it('asks before closing or switching a form with unsaved text', async () => {
+    const { f, el } = await view('topics')
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    button(rows(el)[0], 'Edit').click()
+    await f.whenStable()
+    button(rows(el)[0], 'Close').click()
+    await f.whenStable()
+    expect(ask).not.toHaveBeenCalled()
+    button(rows(el)[0], 'Edit').click()
+    await f.whenStable()
+    type(field(el, 'label'), 'Typed')
+    button(rows(el)[1], 'Edit').click()
+    button(rows(el)[0], 'Close').click()
+    await f.whenStable()
+    expect(ask).toHaveBeenCalledTimes(2)
+    expect((field(el, 'label') as HTMLInputElement).value).toBe('Typed')
+    ask.mockReturnValue(true)
+    button(rows(el)[1], 'Edit').click()
+    await f.whenStable()
+    expect((field(el, 'label') as HTMLInputElement).value).toBe('Explaining anomalies')
+    ask.mockRestore()
+  })
+  it('keeps the open entry in view while searching', async () => {
+    const { f, el } = await view('publications')
+    button(rows(el)[0], 'Edit').click()
+    await f.whenStable()
+    type(field(el, 'title'), 'Typed')
+    type(el.querySelector('input[type=search]'), 'zzz')
+    await f.whenStable()
+    expect((field(el, 'title') as HTMLInputElement | null)?.value).toBe('Typed')
+  })
 })

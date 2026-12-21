@@ -1,7 +1,8 @@
-import { Component, computed, effect, ElementRef, inject, input, signal, untracked } from '@angular/core'
+import { Component, computed, effect, ElementRef, inject, input, OnDestroy, output, signal, untracked } from '@angular/core'
 import { ContentStore } from '../core/content-store'
 import { Draft, Field, fromDraft, toDraft } from './fields'
 import { SaveStatus, SaveTask } from './save-task'
+import { UnsavedChanges } from './unsaved'
 
 let forms = 0
 
@@ -67,10 +68,12 @@ let forms = 0
     .check .help { grid-column: 2; }
   `,
 })
-export class EntityForm {
+export class EntityForm implements OnDestroy {
   readonly fields = input.required<Field[]>()
   readonly value = input.required<object>()
   readonly save = input.required<(value: Record<string, unknown>) => Promise<void>>()
+  /** Everything typed so far has been written. */
+  readonly saved = output()
 
   private readonly topics = inject(ContentStore).all
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
@@ -79,6 +82,7 @@ export class EntityForm {
   protected readonly draft = signal<Draft>({})
   protected readonly errors = signal<Record<string, string>>({})
   private readonly dirty = signal(false)
+  private readonly unsaved = inject(UnsavedChanges)
   private readonly topicOptions = computed(() => [{ value: '', label: 'No topic' }, ...this.topics().topics.map(t => ({ value: t.id, label: t.label }))])
 
   constructor() {
@@ -96,7 +100,7 @@ export class EntityForm {
 
   protected set(name: string, value: string | boolean): void {
     this.draft.update(d => ({ ...d, [name]: value }))
-    this.dirty.set(true)
+    this.setDirty(true)
     this.task.done.set('')
   }
 
@@ -112,6 +116,16 @@ export class EntityForm {
     }
     const saved = await this.task.run(() => this.save()(value))
     // What was typed while saving is still to be saved.
-    if (saved && this.draft() === typed) { this.dirty.set(false) }
+    if (saved && this.draft() === typed) {
+      this.setDirty(false)
+      this.saved.emit()
+    }
   }
+
+  private setDirty(dirty: boolean): void {
+    this.dirty.set(dirty)
+    this.unsaved.mark(this, dirty)
+  }
+
+  ngOnDestroy(): void { this.unsaved.mark(this, false) }
 }

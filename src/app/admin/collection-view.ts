@@ -1,10 +1,11 @@
 import type { Field } from './fields'
-import { Component, computed, inject, input, signal } from '@angular/core'
+import { Component, computed, inject, input, signal, viewChild } from '@angular/core'
 import { ContentGateway } from '../core/content-gateway'
 import { ContentStore } from '../core/content-store'
 import { EntityConfig } from './configs'
 import { EntityForm } from './entity-form'
 import { SaveStatus, SaveTask } from './save-task'
+import { UnsavedChanges } from './unsaved'
 
 type Entry = Record<string, unknown> & { id: string }
 
@@ -25,14 +26,14 @@ const simple = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').
       @if (adding(); as entry) {
         <div class="card">
           <h3 class="h3">New {{ config().singular }}</h3>
-          <app-entity-form [fields]="fields()" [value]="entry" [save]="saver(entry.id)" />
-          <button type="button" class="btn" (click)="adding.set(null)">Close</button>
+          <app-entity-form #addForm [fields]="fields()" [value]="entry" [save]="saver(entry.id)" (saved)="added()" />
+          <button type="button" class="btn" (click)="closeNew()">Close</button>
         </div>
       }
       @if (config().search) {
         <label class="search">Search <input type="search" #q (input)="query.set(q.value)"></label>
       }
-      <app-save-status [task]="deletion" />
+      <app-save-status [task]="outcome" />
       <div class="sheet">
         @for (e of shown(); track e.id) {
           <div class="row" data-entry>
@@ -41,7 +42,7 @@ const simple = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').
               @if (config().detail?.(e); as d) { <span class="venue">{{ d }}</span> }
             </div>
             <button type="button" class="btn" [attr.aria-expanded]="editing() === e.id" (click)="toggle(e.id)">{{ editing() === e.id ? 'Close' : 'Edit' }}</button>
-            <button type="button" class="btn" (click)="deletion.clear(); deleting.set(e.id)">Delete</button>
+            <button type="button" class="btn" (click)="outcome.clear(); deleting.set(e.id)">Delete</button>
             @if (deleting() === e.id) {
               <div class="wide" role="group" aria-label="Confirm the deletion">
                 @if (config().keep?.(e, all()); as reason) {
@@ -50,12 +51,12 @@ const simple = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').
                 } @else {
                   <p>Delete “{{ config().summary(e) }}”? This cannot be undone.</p>
                   <button type="button" class="btn" (click)="deleting.set(null)">Keep it</button>
-                  <button type="button" class="btn danger" [disabled]="deletion.busy()" (click)="remove(e.id)">Yes, delete</button>
+                  <button type="button" class="btn danger" [disabled]="outcome.busy()" (click)="remove(e.id)">Yes, delete</button>
                 }
               </div>
             }
             @if (editing() === e.id) {
-              <div class="wide"><app-entity-form [fields]="fields()" [value]="e" [save]="saver(e.id)" /></div>
+              <div class="wide"><app-entity-form #editForm [fields]="fields()" [value]="e" [save]="saver(e.id)" /></div>
             }
           </div>
         } @empty {
@@ -84,19 +85,22 @@ export class CollectionView {
   readonly heading = input(true)
 
   private readonly gateway = inject(ContentGateway)
+  private readonly unsaved = inject(UnsavedChanges)
+  private readonly addForm = viewChild<EntityForm>('addForm')
+  private readonly editForm = viewChild<EntityForm>('editForm')
   protected readonly all = inject(ContentStore).all
   protected readonly query = signal('')
   protected readonly adding = signal<Entry | null>(null)
   protected readonly editing = signal<string | null>(null)
   protected readonly deleting = signal<string | null>(null)
-  protected readonly deletion = new SaveTask()
+  protected readonly outcome = new SaveTask()
   protected readonly fields = computed(() => this.config().fields)
   private readonly entries = computed(() => this.all()[this.config().collection] as unknown as Entry[])
   protected readonly shown = computed(() => {
     const { sort, search } = this.config()
     const words = simple(this.query()).split(/\s+/).filter(Boolean)
     const items = sort ? sort(this.entries()) as Entry[] : this.entries()
-    return search && words.length ? items.filter(e => words.every(w => simple(search(e)).includes(w))) : items
+    return search && words.length ? items.filter(e => e.id === this.editing() || words.every(w => simple(search(e)).includes(w))) : items
   })
 
   protected add(): void {
@@ -108,7 +112,19 @@ export class CollectionView {
     this.adding.set(entry)
   }
 
+  /** Closes the form of a new entry once saved: typing in it again would replace what was just added. */
+  protected added(): void {
+    this.adding.set(null)
+    this.outcome.clear()
+    this.outcome.done.set('Saved')
+  }
+
+  protected closeNew(): void {
+    if (this.unsaved.mayClose(this.addForm())) { this.adding.set(null) }
+  }
+
   protected toggle(id: string): void {
+    if (!this.unsaved.mayClose(this.editForm())) { return }
     this.editing.update(open => (open === id ? null : id))
   }
 
@@ -126,6 +142,6 @@ export class CollectionView {
   }
 
   protected async remove(id: string): Promise<void> {
-    if (await this.deletion.run(() => this.gateway.remove(`${this.config().collection}/${id}`), 'Deleted')) { this.deleting.set(null) }
+    if (await this.outcome.run(() => this.gateway.remove(`${this.config().collection}/${id}`), 'Deleted')) { this.deleting.set(null) }
   }
 }

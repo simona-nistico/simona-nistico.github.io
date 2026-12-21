@@ -68,7 +68,7 @@ export function latexToUnicode(s: string): string {
     .replace(/\{?\\([`'^~"=.])\s*\{?(\\[ij]|[A-Za-z])\}{0,2}/g, (_, acc: string, ch: string) => base(ch) + COMBINING[acc])
     .replace(/\{?\\([uvHc])(?:\s+|\s*\{)(\\[ij]|[A-Za-z])\}{0,2}/g, (_, acc: string, ch: string) => base(ch) + COMBINING[acc])
     .replace(/\\(ss|aa|AA|ae|AE|oe|OE|[oOlLij])(?![A-Za-z])/g, (_, name: string) => SPECIAL[name])
-    .replace(/\\&/g, '&')
+    .replace(/\\([&%$#_])/g, '$1')
     .replace(/[{}]/g, '')
     .replace(/---/g, '—')
     .replace(/--/g, '–')
@@ -95,6 +95,9 @@ function stripNonEntries(bib: string): string {
   }
   return out + bib.slice(i)
 }
+
+/** Addresses keep everything but the LaTeX escapes: DBLP writes "10.1007/978-3-319-24574-4\_28". */
+const plainLink = (s: string | undefined): string | undefined => s?.replace(/\\([&%$#_])/g, '$1') || undefined
 
 function formatName(raw: string): string {
   const name = latexToUnicode(raw)
@@ -144,10 +147,10 @@ export function parsePublications(bib: string): Publication[] {
       venue: latexToUnicode(venue),
       year,
       type,
-      doi: tags.doi || undefined,
-      url: tags.url || undefined,
-      pdf: tags.pdf || undefined,
-      code: tags.code || undefined,
+      doi: plainLink(tags.doi),
+      url: plainLink(tags.url),
+      pdf: plainLink(tags.pdf),
+      code: plainLink(tags.code),
       slides: tags.slides || undefined,
       featured: tags.featured?.toLowerCase() === 'true',
       bibtex: cleanBibtex(entryType, key, tags),

@@ -50,6 +50,20 @@ describe('previewImport', () => {
   ])('writes the author %s as %s', (name, short) => {
     expect(previewImport(`@misc{a, title = {T}, author = {${name}}, year = 2024}`, []).entries[0].item.authors).toEqual([short])
   })
+  it('removes the LaTeX escapes of DBLP from links and text', () => {
+    const [{ item }] = previewImport(String.raw`@inproceedings{DBLP:conf/miccai/R15,
+      title = {R\&D at 100\% with x\_y}, booktitle = {A \& B}, year = {2015},
+      url = {https://doi.org/10.1007/978-3-319-24574-4\_28}, doi = {10.1007/978-3-319-24574-4\_28}, pdf = {https://example.org/a\_b.pdf}, code = {https://example.org/c\#d}
+    }`.replaceAll('\\\\', '\\'), []).entries
+    expect(item).toMatchObject({
+      title: 'R&D at 100% with x_y',
+      venue: 'A & B',
+      doi: '10.1007/978-3-319-24574-4_28',
+      url: 'https://doi.org/10.1007/978-3-319-24574-4_28',
+      pdf: 'https://example.org/a_b.pdf',
+      code: 'https://example.org/c#d',
+    })
+  })
   it('leaves no undefined value, which the database refuses', () => {
     const [{ item }] = previewImport('@misc{a, title = {T}, year = 2024}', []).entries
     expect(Object.values(item)).not.toContain(undefined)

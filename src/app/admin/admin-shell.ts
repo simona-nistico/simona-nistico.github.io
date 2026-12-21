@@ -1,8 +1,12 @@
-import { Component, effect, inject, signal } from '@angular/core'
+import { Component, DestroyRef, effect, inject, InjectionToken, signal } from '@angular/core'
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router'
 import { AuthGateway } from '../core/auth.service'
 import { ContentStore } from '../core/content-store'
 import { SeoService } from '../core/seo.service'
+import { UnsavedChanges } from './unsaved'
+
+/** Milliseconds before saying that the content is not arriving: the database client itself retries in silence. */
+export const LOADING_PATIENCE = new InjectionToken('LOADING_PATIENCE', { providedIn: 'root', factory: () => 15_000 })
 
 const PAGES = ['profile', 'research', 'publications', 'topics', 'news', 'service', 'teaching', 'metrics', 'theme']
 
@@ -30,7 +34,11 @@ const PAGES = ['profile', 'research', 'publications', 'topics', 'news', 'service
     } @else if (store.live() === 'empty') {
       <p>The database is still empty. Fill it with the initial content by running <code>pnpm seed:upload</code>, as explained in the README.</p>
     } @else if (store.live() === 'static') {
-      <p role="status">Loading the content…</p>
+      @if (late()) {
+        <p role="alert">The content is not arriving. Check the network and any ad blocker, then reload the page. If it still does not work, the free daily limit of Firebase may have been reached: try again tomorrow.</p>
+      } @else {
+        <p role="status">Loading the content…</p>
+      }
     }
   `,
   styles: `
@@ -42,11 +50,14 @@ const PAGES = ['profile', 'research', 'publications', 'topics', 'news', 'service
     nav a[aria-current] { color: var(--pen); }
     [role='alert'] { padding: 12px 16px; border: 2px solid #B3261E; background: var(--white); color: #B3261E; font-weight: 700; }
   `,
+  host: { '(window:beforeunload)': 'beforeUnload($event)' },
 })
 export class AdminShell {
   protected readonly store = inject(ContentStore)
   private readonly auth = inject(AuthGateway)
   private readonly router = inject(Router)
+  private readonly unsaved = inject(UnsavedChanges)
+  protected readonly late = signal(false)
   protected readonly pages = PAGES
   /** Forms open only on content read from the database: saving over an old copy would undo later changes. */
   protected readonly opened = signal(false)
@@ -54,12 +65,19 @@ export class AdminShell {
   constructor() {
     inject(SeoService).set({ title: 'Edit the site – Simona Nisticò', description: 'Editing area of the site.', path: '/admin/', index: false })
     void this.store.start()
+    const timer = setTimeout(() => this.late.set(true), inject(LOADING_PATIENCE))
+    inject(DestroyRef).onDestroy(() => clearTimeout(timer))
     effect(() => {
       if (this.store.live() === 'live') { this.opened.set(true) }
     })
   }
 
+  protected beforeUnload(event: Event): void {
+    if (this.unsaved.any()) { event.preventDefault() }
+  }
+
   protected async signOut(): Promise<void> {
+    if (!this.unsaved.mayLeave()) { return }
     await this.auth.signOut()
     await this.router.navigateByUrl('/admin/login')
   }

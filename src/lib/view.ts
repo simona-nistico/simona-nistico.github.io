@@ -88,8 +88,12 @@ export function publicationLinks(p: PublicationItem): PublicationLink[] {
 /** Text for a link that has none of its own: the site it leads to, or the page of this one. */
 export function linkLabel(url: string): string {
   if (url.startsWith('/')) {
-    const page = url.split('/')[1] || 'home'
-    return `See ${page[0].toUpperCase()}${page.slice(1)}`
+    const path = url.split(/[?#]/)[0]
+    const file = path.split('/').pop() ?? ''
+    if (/\.pdf$/i.test(file)) { return 'Open the PDF' }
+    if (file.includes('.')) { return `Open ${file}` }
+    const page = path.split('/')[1]
+    return page ? `See ${page[0].toUpperCase()}${page.slice(1)}` : 'See the homepage'
   }
   try { return new URL(url).hostname.replace(/^www\./, '') }
   catch { return 'Link' }

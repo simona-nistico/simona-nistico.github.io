@@ -41,6 +41,6 @@ describe('firestore.rules', () => {
   it('lets only the admin write', () => {
     const allows = [...rules.matchAll(/allow ([\w, ]+): if ([^;]+);/g)].map(m => [m[1], m[2]])
     expect(new Set(allows.map(a => a.join(': ')))).toEqual(new Set(['read: true', 'write: isAdmin()']))
-    expect(rules).toContain('request.auth.uid == \'REPLACE_WITH_ADMIN_UID\'')
+    expect(rules).toMatch(/request\.auth\.uid == '\w+'/)
   })
 })

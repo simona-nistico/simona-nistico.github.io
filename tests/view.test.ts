@@ -115,7 +115,7 @@ describe('linkLabel', () => {
   it('says where the link goes', () => {
     expect(v.linkLabel('https://www.example.org/a/b')).toBe('example.org')
     expect(v.linkLabel('/teaching/')).toBe('See Teaching')
-    expect(v.linkLabel('/')).toBe('See Home')
+    expect(v.linkLabel('/')).toBe('See the homepage')
     expect(v.linkLabel('not a url')).toBe('Link')
   })
 })
