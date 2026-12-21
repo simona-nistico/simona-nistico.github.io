@@ -61,7 +61,7 @@ Simona vuole aggiornare i contenuti da un'area admin con moduli, senza toccare f
   - focus visibile;
   - una sola `h1` per pagina.
 - **Configurazione Firebase:** sta nel codice client. È pubblica per natura e la sicurezza la danno le regole. Nessun segreto nel repository.
-- **Account Firebase:** il progetto Firebase lo crea Simona, nel piano gratuito. Le serviranno istruzioni passo passo nel README: creazione del progetto, abilitazione di Firestore e di Auth con email/password, creazione dell'utente admin, dominio `simona-nistico.github.io` tra quelli autorizzati, pubblicazione delle regole con la Firebase CLI.
+- **Account Firebase:** il progetto Firebase lo crea Simona, nel piano gratuito. Le serviranno istruzioni passo passo nel README: creazione del progetto, abilitazione di Firestore e di Auth con email/password, creazione dell'utente admin, dominio `simona-nistico.github.io` tra quelli autorizzati, regole incollate nella console Firebase.
 
 ## Approcci considerati
 
@@ -230,7 +230,7 @@ courses/{id}     { name, degree, institution, role:'Instructor'|'Teaching Assist
 ## Sicurezza
 
 - **Firestore:** lettura pubblica delle collezioni del sito; scrittura solo se `request.auth.uid` corrisponde all'UID admin, scritto nelle regole.
-- **Test:** le regole si testano con l'emulatore Firebase.
+- **Test:** le regole si provano sul progetto Firebase vero, prima di caricare i contenuti e di mettere online il sito, con uno script che usa solo documenti di prova e li elimina. Niente emulatore, perché richiederebbe Java (decisione di Simona).
 
 ## Migrazione dei contenuti
 
@@ -256,7 +256,7 @@ Le voci senza dati restano vuote, senza segnaposto: comitati e revisioni, Resear
   - ordinamento dei corsi;
   - formattazione delle date;
   - conversione delle news nella migrazione.
-- **Test delle regole** di sicurezza con l'emulatore.
+- **Prova delle regole** di sicurezza sul progetto Firebase vero, prima della messa online.
 - **Controllo dell'HTML prerenderizzato** (`check-site`, adattato):
   - titolo, descrizione, canonical e metadati social per ogni pagina;
   - una sola `h1` e foto profilo presente una sola volta in homepage;

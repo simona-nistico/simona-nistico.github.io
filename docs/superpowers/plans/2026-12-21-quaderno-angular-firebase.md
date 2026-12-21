@@ -23,12 +23,13 @@
 
 - Branch `quaderno`; commit locali per percorso; **mai push, PR o pubblicazione** finché Simona non lo chiede.
 - Non toccare `.git/config` né il token nel remote, e non riportarne mai il valore.
-- Versioni esatte, pubblicate da almeno due settimane: `@angular/{core,common,compiler,compiler-cli,forms,platform-browser,platform-server,router}` 22.3.2; `@angular/{cli,build,ssr}` 22.3.0; `firebase` 12.19.0; `@firebase/rules-unit-testing` 5.0.2; `firebase-tools` 15.38.1; `typescript` 6.0.3; `rxjs` 7.8.2; `vitest` 5.1.2; `jsdom` 31.0.1; `tsx` 4.23.15; `node-html-parser` 9.0.7; `@orcid/bibtex-parse-js` 0.0.25; `@lhci/cli` 0.16.1. (`firebase` 13 non va: i suoi strumenti di test chiedono Node 24.)
+- Versioni esatte, pubblicate da almeno due settimane: `@angular/{core,common,compiler,compiler-cli,forms,platform-browser,platform-server,router}` 22.3.2; `@angular/{cli,build,ssr}` 22.3.0; `firebase` 12.19.0; `typescript` 6.0.3; `rxjs` 7.8.2; `vitest` 5.1.2; `jsdom` 31.0.1; `tsx` 4.23.15; `node-html-parser` 9.0.7; `@orcid/bibtex-parse-js` 0.0.25; `@lhci/cli` 0.16.1.
 - Node 22.23 (`export PATH=/Users/simonanistico/.nvm/versions/node/v22.23.5/bin:$PATH`), pnpm.
 - Sito in inglese, `lang="en"`. Indirizzo `https://simona-nistico.github.io/`.
 - Niente sezioni numerate, titoli in stile commento, emoji, Angular Material, gradienti decorativi, contenuti inventati, segnaposto `[...]` nelle pagine.
 - Cerchio rosso solo sull'h-index. Foto profilo una sola volta in homepage. Pillole dei profili solo in homepage.
 - Lighthouse mobile ≥ 90 in tutte le categorie; contrasto ≥ 4,5:1; aree di tocco ≥ 44 px; focus visibile; una sola `h1` per pagina.
+- Niente Java, emulatore o Firebase CLI: le prove che richiedono Firebase si fanno sul progetto vero, quando Simona lo avrà creato.
 - Nessun segreto nel repository. La configurazione web di Firebase non è un segreto.
 - I controlli indipendenti (`test:logic`, `test:ui`, `typecheck`) si lanciano in parallelo. Lighthouse gira da solo, perché misura le prestazioni.
 
@@ -55,9 +56,9 @@ src/app/core/       ContentStore, FirebaseGateway, ThemeService, SeoService
 src/app/shared/     header, collab-box, publication-list, sketches/
 src/app/pages/      home, publications, service, teaching, not-found
 src/app/admin/      login, guard, entity-form, viste
-scripts/            seed.ts, fetch-content.ts, upload-seed.ts, check-site.mjs, postbuild.mjs
-firestore.rules, firebase.json
-tests/              logica, script, regole
+scripts/            seed.ts, fetch-content.ts, check-rules.ts, upload-seed.ts, check-site.mjs, postbuild.mjs
+firestore.rules
+tests/              logica e script
 ```
 
 ---
@@ -332,18 +333,21 @@ export class ContentStore { readonly content: Signal<SiteContent>; readonly live
 ### Task 10: Regole di sicurezza e caricamento iniziale
 
 **Files:**
-- Create: `firestore.rules`, `firebase.json`, `tests/rules/firestore.rules.test.ts`, `vitest.rules.config.ts`, `scripts/upload-seed.ts`, `tests/upload-seed.test.ts`
+- Create: `firestore.rules`, `scripts/check-rules.ts`, `scripts/upload-seed.ts`, `tests/rules-plan.test.ts`, `tests/upload-seed.test.ts`
 
 **Interfaces:**
-- Produces: `pnpm test:rules` (`firebase emulators:exec --only firestore --project demo-quaderno`); `pnpm seed:upload`; `planUpload(o: { exists: boolean; force: boolean; seed: SiteContent }): { path: string; data: object }[]`. Nelle regole l'UID è il segnaposto `REPLACE_WITH_ADMIN_UID`.
+- Produces: `rulesChecks(collections: readonly string[]): { who: 'anonymous' | 'admin' | 'other'; op: 'read' | 'write' | 'delete'; path: string; allowed: boolean }[]`; `pnpm check:rules`; `pnpm seed:upload`; `planUpload(o: { exists: boolean; force: boolean; seed: SiteContent }): { path: string; data: object }[]`. Nelle regole l'UID è il segnaposto `REPLACE_WITH_ADMIN_UID`.
 
-**Prerequisito:** l'emulatore richiede Java 21; sul Mac c'è Java 8. Chiedere a Simona prima di installare. Senza Java 21 le regole si provano solo nella CI, e finché non è successo il task **non** si dichiara verificato.
+**Dove si prova:** niente Java e niente emulatore. `check:rules` lavora sul vero progetto Firebase, che Simona crea in seguito, e va eseguito **prima** di `seed:upload`, a database vuoto. Finché non è passato, le regole **non** si dichiarano verificate.
 
-- [ ] **Step 1: Test che falliscono:** chiunque legge `site/profile` e `publications/x`; anonimo e utente con altro UID non scrivono né cancellano; l'admin scrive e cancella in ogni collezione della spec; nessuno, admin compreso, legge o scrive `altro/x`. `planUpload` con `exists: true` senza `force` lancia un errore che cita `--force`; altrimenti prepara 4 documenti `site/*` più tutte le voci, con id senza `/`.
-- [ ] **Step 2:** `pnpm test:rules` e `pnpm test:logic` in parallelo → FAIL.
-- [ ] **Step 3: Implementare.** Lo script chiede email e password nel terminale, con la password non visibile, e non le salva né le stampa. Lo esegue Simona.
-- [ ] **Step 4:** gli stessi comandi → PASS.
-- [ ] **Step 5: Commit** — `feat: Firestore rules and seed upload`
+- [ ] **Step 1: Test che falliscono**
+  - `rulesChecks`: per ogni collezione e per `site`, l'anonimo legge ma non scrive né cancella, l'admin scrive e cancella; `other` non scrive; un percorso fuori elenco (`private/rules-check`) è negato a tutti. Tutti i percorsi usano l'id `rules-check`, mai un documento vero.
+  - `firestore.rules` nomina `site` e tutte le voci di `COLLECTIONS`, e ogni permesso di scrittura passa dal confronto con l'UID admin.
+  - `planUpload`: con `exists: true` senza `force` lancia un errore che cita `--force`; altrimenti prepara 4 documenti `site/*` più tutte le voci, con id senza `/`.
+- [ ] **Step 2:** `pnpm test:logic` → FAIL.
+- [ ] **Step 3: Implementare.** I due script chiedono email e password admin nel terminale, con la password non visibile, e non le salvano né le stampano: li esegue Simona. `check:rules` stampa l'esito di ogni prova, elimina sempre i documenti `rules-check` alla fine ed esce con errore se una prova non dà il risultato atteso. La prova `other` richiede un secondo utente temporaneo: senza, lo script la segnala come saltata.
+- [ ] **Step 4:** `pnpm test:logic` → PASS. Con `firebaseConfig` a `null` i due script si fermano con "Firebase is not configured yet."
+- [ ] **Step 5: Commit** — `feat: Firestore rules, rules check and seed upload`
 
 ### Task 11: Admin, accesso e moduli
 
@@ -393,7 +397,7 @@ export function saveErrorMessage(e: unknown): string
   - Tema: scegliere una palette la mostra subito e la scrive solo con "Save"; uscire senza salvare ripristina quella attiva.
 - [ ] **Step 2:** `pnpm test:logic` e `pnpm test:ui` in parallelo → FAIL.
 - [ ] **Step 3: Implementare.** Profile: testi, link, collab, foto e CV attuali con "To replace it, upload a file with the same name on GitHub" e link alle cartelle `public/images` e `public/cv` del repository. Teaching: corsi e supervisione. Service: workshop, comitati, revisioni. Metrics: `updatedAt` impostato al salvataggio.
-- [ ] **Step 4:** gli stessi comandi → PASS. Prova completa contro l'emulatore (Firestore e Auth, utente di prova): accesso, modifica della headline visibile in un'altra scheda senza ricaricare, import BibTeX, uscita. Se manca Java 21, dichiararla non eseguita.
+- [ ] **Step 4:** gli stessi comandi → PASS. La prova con Firebase vero è nella sezione "Prova sul progetto Firebase".
 - [ ] **Step 5: Commit** — `feat: publication import and single-page editors`
 
 ### Task 13: CI, deploy e guida
@@ -401,11 +405,19 @@ export function saveErrorMessage(e: unknown): string
 **Files:**
 - Modify: `.github/workflows/ci.yml`, `.github/workflows/deploy.yml`, `README.md`
 
-- [ ] **Step 1: CI** con job paralleli: `test:logic` + `typecheck` + `lint`; `test:ui`; `test:rules` con Java 21; build + `check-site` + Lighthouse. Branch: `main`, `quaderno`, pull request.
+- [ ] **Step 1: CI** con job paralleli: `test:logic` + `typecheck` + `lint`; `test:ui`; build + `check-site` + Lighthouse. Branch: `main`, `quaderno`, pull request.
 - [ ] **Step 2: Deploy** su push a `main`, `workflow_dispatch` e ogni notte (`cron: '17 2 * * *'`), con `pnpm content --strict` e pubblicazione di `out/`.
-- [ ] **Step 3: README in italiano:** avvio locale (`pnpm install`, `pnpm dev`); creazione del progetto Firebase passo passo sul piano Spark (Firestore, Auth email/password, utente admin, registrazione di nuovi utenti disattivata, dominio autorizzato, valori in `src/firebase.config.ts`, UID nelle regole, `firebase deploy --only firestore:rules`, `pnpm seed:upload`); come sostituire foto e CV; come lanciare un deploy a mano; nota che GitHub sospende i workflow notturni dopo 60 giorni senza attività nel repository e come riattivarli; promemoria di revocare il vecchio token prima del primo push.
+- [ ] **Step 3: README in italiano:** avvio locale (`pnpm install`, `pnpm dev`); creazione del progetto Firebase passo passo sul piano Spark (Firestore, Auth email/password, utente admin, registrazione di nuovi utenti disattivata, dominio autorizzato, valori in `src/firebase.config.ts`, UID nelle regole, regole incollate nella console Firebase, `pnpm check:rules`, `pnpm seed:upload`); come sostituire foto e CV; come lanciare un deploy a mano; nota che GitHub sospende i workflow notturni dopo 60 giorni senza attività nel repository e come riattivarli; promemoria di revocare il vecchio token prima del primo push.
 - [ ] **Step 4: Verifica finale.** In parallelo `pnpm test:logic`, `pnpm test:ui`, `pnpm typecheck`, `pnpm lint`; poi `pnpm build` e, da sola, Lighthouse. Tutto verde.
 - [ ] **Step 5: Commit** — `ci: test, build and nightly deploy for the Quaderno site`
+
+## Prova sul progetto Firebase
+
+Si fa quando Simona ha creato il progetto, prima di mettere online il sito. Fino ad allora l'area admin è provata solo con dati finti nei test automatici.
+
+- [ ] `pnpm check:rules` → tutte le prove con l'esito atteso.
+- [ ] `pnpm seed:upload`, poi `pnpm content --strict` → i contenuti arrivano da Firestore.
+- [ ] Con Simona che accede nel browser: modifica della headline, visibile in un'altra scheda senza ricaricare; import di una voce BibTeX e sua eliminazione; uscita. Alla fine la headline torna quella di prima.
 
 ## Cosa resta a Simona
 
