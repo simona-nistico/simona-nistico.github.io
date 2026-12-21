@@ -33,7 +33,6 @@
 .small .venue { margin-bottom: 0; }
 
 .spread { justify-content: space-between; }
-.when { margin-bottom: 10px; color: var(--pen); font: 700 28px/1 var(--font-hand); }
 
 @media (max-width: 700px) {
   .hero { gap: 40px; padding: 36px 0 32px; }

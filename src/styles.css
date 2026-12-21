@@ -111,6 +111,14 @@ main:focus { outline: none; }
 .sticky:nth-child(3n + 2) { background: var(--lilac); transform: rotate(1deg); }
 .sticky:nth-child(3n) { background: var(--white); transform: rotate(-.5deg); }
 
+.when { margin-bottom: 10px; color: var(--pen); font: 700 28px/1 var(--font-hand); }
+
+/* Opening of an inner page */
+.page-head { padding: 56px 0 8px; }
+.page-head .hand { margin-bottom: 12px; }
+.page-head .lead { max-width: 720px; margin-top: 20px; }
+.closing { margin: 72px 0 40px; }
+
 .flow { display: flex; flex-wrap: wrap; gap: 24px; }
 .section { padding: 64px 0 0; }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 20px; margin-bottom: 28px; }
@@ -126,6 +134,7 @@ main:focus { outline: none; }
   .h2 { font-size: 34px; }
   .h3-main { font-size: 28px; }
   .lead { font-size: 19px; }
+  .page-head { padding-top: 36px; }
   .sheet { padding: 4px 18px; }
   .btn { padding-inline: 18px; font-size: 16px; }
 }
