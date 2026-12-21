@@ -1,109 +1,126 @@
 # Sito personale di Simona Nisticò
 
-Sito statico costruito con [Next.js](https://nextjs.org) a partire dal template
-[EnjuFolio](https://github.com/ZL-Asica/EnjuFolio) (licenza AGPL-3.0) e pubblicato su GitHub Pages all'indirizzo
-<https://simona-nistico.github.io/>. Ogni push sul branch `main` ricostruisce e pubblica il sito in automatico
-(workflow `Deploy to GitHub Pages`, circa due minuti).
+Il sito <https://simona-nistico.github.io/> è fatto con [Angular](https://angular.dev). I contenuti stanno in un
+database [Firebase](https://firebase.google.com) e si modificano dalla pagina `/admin` del sito, con email e password.
+GitHub Pages ospita le pagine.
 
-Tutte le modifiche più frequenti si fanno dall'interfaccia web di GitHub, senza installare nulla: si apre il file,
-si clicca sull'icona della matita (o su **Add file → Create new file**), si modifica e si clicca su **Commit changes**.
+Finché Firebase non è configurato il sito funziona lo stesso, con i contenuti iniziali di `src/data/seed.json`, e
+`/admin` avvisa che manca la configurazione.
 
-## Aggiungere una news
+## Modificare i contenuti
 
-1. Aprire la cartella `src/contents/news/`.
-2. Cliccare su **Add file → Create new file** e chiamare il file con data e argomento, per esempio
-   `2026-12_best-paper.mdx` (l'estensione deve essere `.mdx`).
-3. Scrivere:
+1. Aprire <https://simona-nistico.github.io/admin> e accedere.
+2. Scegliere la sezione, modificare e premere **Save**. Chi visita il sito vede la modifica subito.
 
-   ```markdown
-   ---
-   date: 2026-12-01
-   ---
+| Sezione | Cosa contiene |
+| --- | --- |
+| Profile | testi della homepage, riquadro "Open to collaborations", link ai profili |
+| Research | linee di ricerca; una sola è quella principale |
+| Publications | elenco, ricerca e importazione da BibTeX |
+| Topics | linguette della pagina Publications |
+| News | note della homepage |
+| Service | workshop, comitati di programma, riviste |
+| Teaching | corsi, tesi e dottorandi |
+| Metrics | citazioni e h-index |
+| Theme | colori del sito |
 
-   Received the best paper award at [Conference 2026](https://indirizzo-della-conferenza).
+Le sezioni senza voci non compaiono sul sito.
+
+**Aggiungere una pubblicazione:** in Publications incollare la voce BibTeX (da DBLP, Scholar o dall'editore), premere
+**Read the entries**, scegliere il tema e salvare. Le voci già presenti vengono riconosciute e saltate. Per mostrarla
+in homepage, aprirla con **Edit** e spuntare **Selected**.
+
+Le pagine salvate su GitHub Pages, quelle che leggono i motori di ricerca, si aggiornano ogni notte. Per aggiornarle
+subito: su GitHub, scheda **Actions → Deploy to GitHub Pages → Run workflow**.
+
+## Sostituire la foto o il CV
+
+Su GitHub aprire la cartella `public/images/` (foto, `profile.jpg`) o `public/cv/` (CV, `Nistico_CV.pdf`), scegliere
+**Add file → Upload files**, caricare un file con lo **stesso nome** e premere **Commit changes**. Il sito si aggiorna
+in pochi minuti.
+
+## Configurare Firebase la prima volta
+
+Basta il piano gratuito (Spark), senza carta di credito. I nomi dei menu possono cambiare leggermente.
+
+1. **Progetto.** Su <https://console.firebase.google.com> creare un progetto. Google Analytics non serve.
+2. **Database.** Aprire **Firestore Database → Create database**, scegliere una posizione in Europa e la modalità
+   **production**.
+3. **Accesso.** Aprire **Authentication → Get started → Email/Password** e attivare solo la prima opzione.
+4. **Il tuo utente.** In **Authentication → Users → Add user** inserire email e una password robusta, usata solo qui.
+   Copiare lo **User UID** che compare nell'elenco.
+5. **Niente altri utenti.** In **Authentication → Settings → User actions** togliere la spunta a
+   **Enable create (sign-up)**. In **Authorized domains** aggiungere `simona-nistico.github.io`.
+6. **Configurazione.** In **Project settings → Your apps** aggiungere un'app web (icona `</>`), senza Hosting. Copiare
+   i valori di `firebaseConfig` in `src/firebase.config.ts`, al posto di `null`:
+
+   ```ts
+   export const firebaseConfig: FirebaseOptions | null = {
+     apiKey: '…',
+     authDomain: '…',
+     projectId: '…',
+     appId: '…',
+   }
    ```
 
-   La data va nel formato `AAAA-MM-GG`; sul sito compaiono solo mese e anno. I link si scrivono come
-   `[testo](https://indirizzo)`.
-4. **Commit changes**. La homepage mostra le cinque news più recenti degli ultimi tre anni.
+   Questi valori non sono segreti: a proteggere i dati sono le regole del punto seguente. La password invece non va
+   mai scritta in un file.
+7. **Regole.** In `firestore.rules` sostituire `REPLACE_WITH_ADMIN_UID` con lo User UID. Copiare tutto il file in
+   **Firestore Database → Rules** e premere **Publish**.
+8. **Prova delle regole.** Creare in **Authentication → Users** un secondo utente provvisorio, poi lanciare il comando
+   qui sotto. Chiede le due password, che non vengono mostrate né salvate, e usa solo documenti di prova che poi
+   elimina.
 
-## Aggiungere una pubblicazione
+   ```bash
+   pnpm check:rules
+   ```
 
-1. Aprire `src/data/publications.bib` e cliccare sulla matita.
-2. Incollare la voce BibTeX (per esempio quella esportata da DBLP, Google Scholar o dal sito dell'editore).
-   Il tipo determina il filtro: `@article` → Journal, `@inproceedings` → Conference (anche i workshop),
-   `@incollection`/`@inbook` → Book chapter, `@misc`/`@unpublished` → Preprint.
-3. Campi facoltativi da aggiungere alla voce, che non compaiono nel pulsante BibTeX:
-   - `pdf = {/papers/nome-file.pdf}`: versione accettata, da caricare in `public/papers/`;
-   - `code = {https://github.com/...}`: repository del codice;
-   - `slides = {https://...}`: slide;
-   - `featured = {true}`: mostra la pubblicazione nella homepage.
-4. **Commit changes**. Se la voce non ha `title` o `year` il controllo automatico fallisce e indica la chiave
-   della voce da correggere.
+   Se tutto è `ok`, eliminare l'utente provvisorio. Se compare `FAILED`, non pubblicare il sito.
+9. **Contenuti iniziali.** Caricarli una volta sola:
 
-## Sostituire il CV
+   ```bash
+   pnpm seed:upload
+   ```
 
-1. Aprire la cartella `public/cv/`.
-2. **Add file → Upload files** e caricare il nuovo PDF con lo **stesso nome**, `Nistico_CV.pdf`.
-3. **Commit changes**. Il pulsante "Download CV" e la pagina CV puntano già a quel file.
+   Se il database ha già dei contenuti il comando si ferma, per non cancellare le modifiche fatte da `/admin`.
 
-## Modificare le linee di ricerca
+## Prima di pubblicare questa versione
 
-Ogni linea di ricerca è un file in `src/contents/research/`. In cima al file, tra le due righe `---`:
-
-- `title`, `authors`, `venue` (dove sono uscite le pubblicazioni), `status`, `category`, `keywords`;
-- `abstract`: il riassunto mostrato nella lista e in testa alla pagina;
-- `date`: serve solo a ordinare le linee (la più recente per prima), non viene mostrata;
-- `github` (facoltativo): link al codice.
-
-Sotto, il testo della pagina con titoli `##`. Per citare un lavoro si collega la sua voce nella pagina
-Publications: `[titolo](/publications/#chiave-bibtex)`. Un test controlla che la chiave esista nel file BibTeX.
-
-I progetti funzionano allo stesso modo, in `src/contents/projects/`.
-
-## Altri contenuti
-
-| Cosa | File |
-| --- | --- |
-| Nome, ruolo, foto, descrizione, link ai profili | `src/enju.config.ts` |
-| Testo di presentazione in homepage | `src/contents/About.mdx` |
-| Corsi e tesi seguite | `src/data/teaching.ts` |
-| Organizzazione eventi, PC, revisioni, ruoli editoriali | `src/data/service.ts` |
-| Foto profilo | `public/images/profile.jpg` |
-
-Le sezioni di Service senza voci non vengono mostrate.
+- **Revocare il vecchio token di GitHub** salvato nell'indirizzo del repository su questo computer e accedere in un
+  altro modo (per esempio `gh auth login`): chi lo legge può modificare i repository.
+- Su GitHub, in **Settings → Pages**, la sorgente deve essere **GitHub Actions**.
 
 ## Vedere il sito in locale
 
 Serve Node.js 22.23 o successivo (con [nvm](https://github.com/nvm-sh/nvm): `nvm use`) e pnpm, che si attiva con
-`corepack enable`.
+`corepack enable`. Poi:
 
 ```bash
 pnpm install
+```
+
+```bash
 pnpm dev
 ```
 
-Il sito è su <http://localhost:3000/>. Altri comandi:
+Il sito è su <http://localhost:4200/>.
 
-- `pnpm test`: test automatici;
-- `pnpm build`: genera il sito in `out/` ed esegue il controllo delle pagine (titoli, descrizioni, metadati
-  per i social, dati strutturati, foto profilo presente una sola volta, nessun titolo numerato).
+| Comando | Cosa fa |
+| --- | --- |
+| `pnpm test:logic` | prova la logica e gli script |
+| `pnpm test:ui` | prova le pagine e l'area admin |
+| `pnpm typecheck`, `pnpm lint` | controlla il codice |
+| `pnpm build` | genera il sito in `out/` e ne controlla le pagine |
+| `pnpm seed` | rigenera `src/data/seed.json` dai file di `src/data` e `src/contents` |
 
-## Se la CI è rossa
+## Se qualcosa non va
 
-Su GitHub, nella scheda **Actions**, aprire l'esecuzione fallita e il passo in rosso:
-
-- **pnpm test**: un test non passa; il messaggio dice quale file e quale dato controllare.
-- **pnpm build**: Next.js non riesce a generare il sito (spesso un errore di sintassi in un file `.mdx` o nel file
-  BibTeX, il messaggio indica il file) oppure il controllo delle pagine ha trovato un problema, segnalato con
-  una riga che inizia con `✗` seguita dal percorso della pagina.
-- **Lighthouse**: una delle quattro valutazioni (prestazioni, accessibilità, buone pratiche, SEO) è sotto 90
-  su una pagina; il report indica la voce responsabile.
-
-Finché la CI è rossa su una pull request conviene non unirla a `main`. Se il problema è su `main`, il sito
-pubblicato resta quello precedente fino alla correzione.
+- **Un'esecuzione è rossa in Actions:** aprirla e guardare il passo in rosso. Il sito online resta quello precedente.
+- **`Firestore could not be read` nel deploy:** il database non ha risposto. Rilanciare il workflow più tardi.
+- **L'aggiornamento notturno si è fermato:** GitHub sospende i lavori programmati dopo 60 giorni senza attività nel
+  repository. In **Actions → Deploy to GitHub Pages** premere **Enable workflow**.
+- **Password dimenticata:** in Firebase, **Authentication → Users**, menu dell'utente, **Reset password**.
 
 ## Licenza
 
-Il codice deriva da EnjuFolio ed è distribuito con la stessa licenza, AGPL-3.0 (file `LICENSE`). Il credito al
-template nel piè di pagina va mantenuto.
+Il codice è distribuito con licenza AGPL-3.0 (file `LICENSE`).

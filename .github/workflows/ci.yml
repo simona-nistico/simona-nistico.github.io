@@ -3,10 +3,13 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, react]
+    branches: [main, quaderno]
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  logic:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -16,8 +19,32 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test
+      - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm test:logic
+
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: corepack enable
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:ui
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: corepack enable
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - name: Lighthouse (mobile, every score >= 90)
         run: npx --yes @lhci/cli@0.16.1 autorun
