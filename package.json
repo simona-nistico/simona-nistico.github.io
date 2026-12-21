@@ -5,13 +5,17 @@
   "private": true,
   "packageManager": "pnpm@11.24.0",
   "license": "AGPL-3.0-only",
-  "engines": { "node": ">=22.22.3" },
+  "engines": {
+    "node": ">=22.22.3"
+  },
   "scripts": {
-    "dev": "ng serve",
-    "build": "ng build",
+    "seed": "tsx scripts/seed.ts",
+    "content": "tsx scripts/fetch-content.ts",
+    "dev": "tsx scripts/fetch-content.ts && ng serve",
+    "build": "tsx scripts/fetch-content.ts && ng build",
     "test:logic": "vitest run",
-    "test:ui": "ng test --watch=false",
-    "typecheck": "ngc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json",
+    "test:ui": "tsx scripts/fetch-content.ts && ng test --watch=false",
+    "typecheck": "tsx scripts/fetch-content.ts && ngc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json",
     "lint": "eslint ."
   },
   "dependencies": {
