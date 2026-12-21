@@ -1,4 +1,4 @@
-import type { Firestore } from 'firebase/firestore'
+import type { Firestore, Transaction } from 'firebase/firestore'
 import { Injectable } from '@angular/core'
 import { COLLECTIONS, SITE_DOCS } from '../../lib/content'
 import { ContentGateway, Write } from './content-gateway'
@@ -44,21 +44,28 @@ export class FirebaseGateway extends ContentGateway {
     return stop
   }
 
-  async save(path: string, data: object): Promise<void> {
+  /**
+   * Writes go through a transaction because it fails when there is no connection. A plain write would wait
+   * in silence and be sent later, after the page has already said that something went wrong.
+   */
+  private async commit(work: (sdk: Sdk, db: Firestore, t: Transaction) => void): Promise<void> {
+    if (!navigator.onLine) { throw Object.assign(new Error('Offline'), { code: 'unavailable' }) }
     const { sdk, db } = await this.connect()
-    await sdk.setDoc(sdk.doc(db, path), data)
+    await sdk.runTransaction(db, async t => work(sdk, db, t))
   }
 
-  async saveMany(writes: Write[]): Promise<void> {
-    const { sdk, db } = await this.connect()
-    const batch = sdk.writeBatch(db)
-    for (const w of writes) { batch.set(sdk.doc(db, w.path), w.data) }
-    await batch.commit()
+  save(path: string, data: object): Promise<void> {
+    return this.saveMany([{ path, data }])
   }
 
-  async remove(path: string): Promise<void> {
-    const { sdk, db } = await this.connect()
-    await sdk.deleteDoc(sdk.doc(db, path))
+  saveMany(writes: Write[]): Promise<void> {
+    return this.commit((sdk, db, t) => {
+      for (const w of writes) { t.set(sdk.doc(db, w.path), w.data) }
+    })
+  }
+
+  remove(path: string): Promise<void> {
+    return this.commit((sdk, db, t) => { t.delete(sdk.doc(db, path)) })
   }
 
   newId(collection: string): string {

@@ -14,7 +14,7 @@ export class ContentStore {
   })
 
   private started?: Promise<void>
-  private readonly status = signal<'static' | 'live' | 'error'>('static')
+  private readonly status = signal<'static' | 'live' | 'empty' | 'error'>('static')
 
   /** Everything, hidden entries included: for the admin area. */
   readonly all = this.data.asReadonly()
@@ -40,6 +40,7 @@ export class ContentStore {
           this.data.set(normalizeContent(raw))
           this.status.set('live')
         }
+        else { this.status.set('empty') }
       }, failed)
     }
     catch (e) {
