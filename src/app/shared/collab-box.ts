@@ -36,6 +36,7 @@ import { Component, computed, input } from '@angular/core'
     @media (max-width: 700px) {
       section { padding: 20px; }
       .text { flex-basis: 100%; }
+      .btn-primary { padding-inline: 14px; font-size: 15px; }
     }
   `,
 })

@@ -84,3 +84,13 @@ export function publicationLinks(p: PublicationItem): PublicationLink[] {
   if (p.code) { out.push({ label: 'Code', href: p.code }) }
   return out
 }
+
+/** Text for a link that has none of its own: the site it leads to, or the page of this one. */
+export function linkLabel(url: string): string {
+  if (url.startsWith('/')) {
+    const page = url.split('/')[1] || 'home'
+    return `See ${page[0].toUpperCase()}${page.slice(1)}`
+  }
+  try { return new URL(url).hostname.replace(/^www\./, '') }
+  catch { return 'Link' }
+}

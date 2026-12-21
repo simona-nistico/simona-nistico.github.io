@@ -37,7 +37,7 @@ a { color: var(--pen); }
 a:hover { color: var(--ink); }
 img, svg { max-width: 100%; }
 h1, h2, h3, p { margin: 0; overflow-wrap: break-word; }
-section[id] { scroll-margin-top: 24px; }
+[id] { scroll-margin-top: 24px; }
 
 :is(a, button, input, textarea, select, summary):focus-visible {
   outline: 3px solid var(--pen);
@@ -73,7 +73,9 @@ main:focus { outline: none; }
   transform-origin: left;
 }
 
+/* The marker overshoots the word a little without pushing the text around it. */
 .hl {
+  margin: 0 -4px;
   padding: 0 4px;
   background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%);
 }
@@ -125,8 +127,11 @@ main:focus { outline: none; }
   .h3-main { font-size: 28px; }
   .lead { font-size: 19px; }
   .sheet { padding: 4px 18px; }
+  .btn { padding-inline: 18px; font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

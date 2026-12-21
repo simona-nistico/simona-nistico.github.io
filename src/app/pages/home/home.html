@@ -1,0 +1,84 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="words">
+    @if (profile().heroNote) {
+      <p class="hand" aria-hidden="true">{{ profile().heroNote }}</p>
+    }
+    <h1 id="hero-title" class="h1">{{ profile().headline }}</h1>
+    <p class="lead">@for (s of intro(); track $index) {@if (s.hl) {<span class="hl">{{ s.text }}</span>} @else {{{ s.text }}}}</p>
+    <div class="buttons">
+      @if (profile().cvPath) {
+        <a class="btn btn-primary" [href]="profile().cvPath">Download CV</a>
+      }
+      @if (profile().links.scholar) {
+        <a class="btn" [href]="profile().links.scholar">Google Scholar</a>
+      }
+    </div>
+  </div>
+  @if (profile().portraitPath) {
+    <div class="portrait">
+      <div class="tape" aria-hidden="true"></div>
+      <img [src]="profile().portraitPath" [alt]="'Portrait of ' + profile().name" width="280" height="340" fetchpriority="high">
+    </div>
+  }
+</section>
+
+<app-collab-box id="contact" [title]="profile().collab.title" [text]="profile().collab.text" [email]="profile().links.email" [profiles]="profiles()" />
+
+@if (research().main; as main) {
+  <section id="work" class="section work" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title" class="h2">Work</h2>
+      <p class="hand" aria-hidden="true">start here, the rest comes after</p>
+    </div>
+    <article class="card main">
+      <app-research-figure [item]="main" />
+      <div class="text">
+        @if (main.since) {
+          <p class="since">Since {{ main.since }}</p>
+        }
+        <h3 class="h3-main"><span class="hl">{{ main.title }}</span></h3>
+        <p>{{ main.text }}</p>
+        <p class="venue">{{ main.venues }}</p>
+      </div>
+    </article>
+    <div class="others">
+      @for (r of research().others; track r.id) {
+        <article class="card small">
+          <app-research-figure [item]="r" />
+          <h3 class="h3">{{ r.title }}</h3>
+          <p>{{ r.text }}</p>
+          <p class="venue">{{ r.venues }}</p>
+        </article>
+      }
+    </div>
+  </section>
+}
+
+@if (selected().length) {
+  <section class="section" aria-labelledby="pubs-title">
+    <div class="section-head spread">
+      <h2 id="pubs-title" class="h2">Selected publications</h2>
+      <a class="btn" routerLink="/publications">All {{ total() }} publications</a>
+    </div>
+    <div class="sheet">
+      <app-publication-list [items]="selected()" [ownerName]="profile().name" />
+    </div>
+  </section>
+}
+
+@if (news().length) {
+  <section id="news" class="section" aria-labelledby="news-title" data-news-section>
+    <div class="section-head">
+      <h2 id="news-title" class="h2">News</h2>
+    </div>
+    <div class="flow">
+      @for (n of news(); track n.id) {
+        <article class="sticky" data-news-item>
+          <p class="when">{{ monthYear(n.date) }}</p>
+          <p>{{ n.text }}</p>
+          <app-note-link [url]="n.url" [label]="linkLabel(n.url)" />
+        </article>
+      }
+    </div>
+  </section>
+}
