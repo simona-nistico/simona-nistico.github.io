@@ -1,39 +1,51 @@
 {
-  "name": "personal-site",
-  "version": "0.0.0",
-  "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
-  },
+  "name": "simona-nistico-site",
+  "type": "module",
+  "version": "2.0.0",
   "private": true,
+  "packageManager": "pnpm@11.24.0",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "scripts": {
+    "seed": "tsx scripts/seed.ts",
+    "seed:upload": "tsx scripts/upload-seed.ts",
+    "check:rules": "tsx scripts/check-rules.ts",
+    "content": "tsx scripts/fetch-content.ts",
+    "dev": "tsx scripts/fetch-content.ts && ng serve",
+    "build": "tsx scripts/fetch-content.ts && pnpm build:pages",
+    "build:pages": "ng build && node scripts/postbuild.mjs && node scripts/check-site.mjs",
+    "test:logic": "vitest run",
+    "test:ui": "tsx scripts/fetch-content.ts && ng test --watch=false",
+    "typecheck": "tsx scripts/fetch-content.ts && ngc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json",
+    "lint": "eslint ."
+  },
   "dependencies": {
-    "@angular/animations": "~12.2.0",
-    "@angular/common": "~12.2.0",
-    "@angular/compiler": "~12.2.0",
-    "@angular/core": "~12.2.0",
-    "@angular/forms": "~12.2.0",
-    "@angular/platform-browser": "~12.2.0",
-    "@angular/platform-browser-dynamic": "~12.2.0",
-    "@angular/router": "~12.2.0",
-    "rxjs": "~6.6.0",
-    "tslib": "^2.3.0",
-    "zone.js": "~0.11.4"
+    "@angular/common": "22.3.2",
+    "@angular/compiler": "22.3.2",
+    "@angular/core": "22.3.2",
+    "@angular/forms": "22.3.2",
+    "@angular/platform-browser": "22.3.2",
+    "@angular/platform-server": "22.3.2",
+    "@angular/router": "22.3.2",
+    "@angular/ssr": "22.3.0",
+    "@orcid/bibtex-parse-js": "0.0.25",
+    "firebase": "12.19.0",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "~12.2.18",
-    "@angular/cli": "~12.2.18",
-    "@angular/compiler-cli": "~12.2.0",
-    "@types/jasmine": "~3.8.0",
-    "@types/node": "^12.11.1",
-    "jasmine-core": "~3.8.0",
-    "karma": "~6.3.0",
-    "karma-chrome-launcher": "~3.1.0",
-    "karma-coverage": "~2.0.3",
-    "karma-jasmine": "~4.0.0",
-    "karma-jasmine-html-reporter": "~1.7.0",
-    "typescript": "~4.3.5"
+    "@angular/build": "22.3.0",
+    "@angular/cli": "22.3.0",
+    "@angular/compiler-cli": "22.3.2",
+    "@antfu/eslint-config": "9.3.0",
+    "@types/node": "24.13.3",
+    "eslint": "10.9.1",
+    "jsdom": "31.0.1",
+    "node-html-parser": "9.0.7",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   }
 }

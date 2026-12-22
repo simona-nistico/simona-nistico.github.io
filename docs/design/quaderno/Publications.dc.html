@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Publications – Simona Nisticò</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&amp;family=Caveat:wght@600;700&amp;family=Literata:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4B2FC0}a:hover{color:#1F2340}
+button:focus-visible,a:focus-visible{outline:3px solid #4B2FC0;outline-offset:3px}
+@media (max-width:700px){.h1{font-size:44px!important}.wrap{padding:20px!important}}
+</style>
+</helmet>
+<div style="min-height:100%;background-color:#FBFBFF;background-image:linear-gradient(#DCE0F5 1px,transparent 1px),linear-gradient(90deg,#DCE0F5 1px,transparent 1px);background-size:32px 32px;color:#1F2340;font-family:Literata,serif">
+<div class="wrap" style="max-width:1200px;margin:0 auto;padding:40px;box-sizing:border-box">
+
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+<a href="Main.dc.html" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;color:#1F2340;text-decoration:none">Simona Nisticò's notebook</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:24px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px">
+<a href="Main.dc.html" style="color:#1F2340">Home</a><a href="Publications.dc.html" aria-current="page" style="color:#4B2FC0">Publications</a><a href="Service.dc.html" style="color:#1F2340">Service</a><a href="mailto:simona.nistico@dimes.unical.it" style="color:#1F2340">Contact</a>
+</nav>
+</header>
+
+<section aria-labelledby="pubs-title" style="padding:56px 0 40px">
+<p aria-hidden="true" style="font-family:Caveat,cursive;font-weight:700;font-size:28px;line-height:1;color:#4B2FC0;margin:0 0 12px;transform:rotate(-2deg);transform-origin:left">everything, newest first</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px">
+<h1 id="pubs-title" class="h1" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:84px;line-height:1;letter-spacing:-2px;margin:0">Publications</h1>
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:baseline">
+<div><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px">20</span> <span style="font-size:16px">peer-reviewed works</span></div>
+<div><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px">[N]</span> <span style="font-size:16px">citations</span></div>
+<div><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px;border:3px solid #E5484D;border-radius:50%;padding:4px 14px">[H]</span> <span style="font-size:16px">h-index</span></div>
+</div>
+</div>
+<div role="group" aria-label="Filter by topic" style="display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid #1F2340">
+<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{tab.pressed}}" onClick="{{tab.pick}}" style="flex:0 0 auto;min-height:44px;padding:10px 16px;border:2px solid #1F2340;border-bottom:none;border-radius:10px 10px 0 0;background:{{tab.bg}};color:#1F2340;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px;cursor:pointer">{{tab.label}}</button>
+</sc-for>
+</div>
+<div style="background:#fff;border:2px solid #1F2340;border-top:none;padding:8px 28px">
+<sc-for list="{{pubs}}" as="p" hint-placeholder-count="8">
+<div style="display:flex;flex-wrap:wrap;gap:16px;padding:20px 0;border-bottom:1px dashed #9BA2CC">
+<div style="flex:0 0 60px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;color:#4B2FC0">{{p.year}}</div>
+<div style="flex:1 1 480px;min-width:0">
+<div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:23px;line-height:1.25;margin-bottom:6px">{{p.title}}</div>
+<div style="font-size:16px">{{p.before}}<strong>{{p.me}}</strong>{{p.after}}</div>
+<div style="font-size:16px;font-style:italic;color:#4A4F78">{{p.venue}}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3000}}'>
+const PUBS = [
+  [2025,'models','LLiMe: enhancing text classifier explanations with large language models',['F. Angiulli','F. De Luca','F. Fassetti','S. Nisticò'],'Machine Learning, 114(12)'],
+  [2025,'fl','MAGA-CLIF: Defending FL from combined poisoning attacks with marginal gain estimation',['J. Bhanbhro','S. Nisticò'],'ADBIS 2025, 457–466'],
+  [2025,'models','Improving local interpretable classifier explanations exploiting self-generated semantic features',['F. Angiulli','F. Fassetti','S. Nisticò'],'Neural Computing and Applications, 1–25'],
+  [2025,'anomalies','Adversarial Anomaly Explanation',['F. Angiulli','F. Fassetti','S. Nisticò','L. Palopoli'],'Information Systems Frontiers, 1–23'],
+  [2025,'anomalies','Explaining anomalies through semi-supervised Autoencoders',['F. Angiulli','F. Fassetti','L. Ferragina','S. Nisticò'],'Array, 100537'],
+  [2025,'anomalies','Explaining evolving outliers for uncovering key aspects of the green comparative advantage',['F. Angiulli','F. Fassetti','S. Nisticò','L. Palopoli'],'Array, 100518'],
+  [2025,'applied','Artificial Intelligence',['F. Scarcello','S. Nisticò','L. Palopoli'],'Encyclopedia of Bioinformatics and Computational Biology (2nd Edition)'],
+  [2024,'fl','Issues in federated learning: some experiments and preliminary results',['J. Bhanbhro','S. Nisticò','L. Palopoli'],'Scientific Reports, 14(1), 1–15'],
+  [2024,'anomalies','Explaining outliers and anomalous groups via subspace density contrastive loss',['F. Angiulli','F. Fassetti','S. Nisticò','L. Palopoli'],'Machine Learning, 113(10), 7565–7589'],
+  [2024,'models','Large Language Models-Based Local Explanations of Text Classifiers',['F. Angiulli','F. De Luca','F. Fassetti','S. Nisticò'],'Discovery Science 2024, 19–35'],
+  [2024,'models','A Clustering-based Approach for Interpreting Black-box Models',['L. Ferragina','S. Nisticò'],'CEUR Workshop Proceedings, 3741, 595–603'],
+  [2023,'fl','Towards reliable machine learning',['S. Nisticò'],'ADBIS 2023, 631–638'],
+  [2023,'anomalies','Counterfactuals explanations for outliers via subspaces density contrastive loss',['F. Angiulli','F. Fassetti','S. Nisticò','L. Palopoli'],'Discovery Science 2023, 159–173'],
+  [2023,'applied','Audio super-resolution via vision transformer',['S. Nisticò','L. Palopoli','A. P. Romano'],'Journal of Intelligent Information Systems, 1–15'],
+  [2022,'anomalies','Outlier explanation through masking models',['F. Angiulli','F. Fassetti','S. Nisticò','L. Palopoli'],'ADBIS 2022, 392–406'],
+  [2022,'applied','A Semi-automatic Data Generator for Query Answering',['F. Angiulli','A. Del Prete','F. Fassetti','S. Nisticò'],'ISMIS 2022, 106–114'],
+  [2021,'models','Finding local explanations through masking models',['F. Angiulli','F. Fassetti','S. Nisticò'],'IDEAL 2021'],
+  [2021,'models','Local interpretable classifier explanations with self-generated semantic features',['F. Angiulli','F. Fassetti','S. Nisticò'],'Discovery Science 2021, 401–410'],
+  [2019,'applied','Learning and detecting stuttering disorders',['F. Fassetti','I. Fassetti','S. Nisticò'],'AIAI 2019'],
+  [2019,'applied','Stream analysis for detecting stuttering episodes',['F. Fassetti','I. Fassetti','S. Nisticò'],'ExLing 2019, 25, 77']
+];
+const TOPICS = [['all','All'],['models','Explaining models'],['anomalies','Explaining anomalies'],['fl','Reliable FL'],['applied','Applied']];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { topic: 'all' }; }
+  renderVals() {
+    const topic = this.state.topic;
+    const tabs = TOPICS.map(([id, label]) => ({
+      label: label + ' (' + (id === 'all' ? PUBS.length : PUBS.filter((p) => p[1] === id).length) + ')',
+      pressed: topic === id ? 'true' : 'false',
+      bg: topic === id ? '#FFE45C' : '#FFFFFF',
+      pick: () => this.setState({ topic: id })
+    }));
+    const pubs = PUBS.filter((p) => topic === 'all' || p[1] === topic).map((p) => {
+      const a = p[3]; const i = a.indexOf('S. Nisticò');
+      return {
+        year: p[0], title: p[2], venue: p[4], me: 'S. Nisticò',
+        before: i > 0 ? a.slice(0, i).join(', ') + ', ' : '',
+        after: i < a.length - 1 ? ', ' + a.slice(i + 1).join(', ') : ''
+      };
+    });
+    return { tabs, pubs };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["node"], "allowJs": true, "noEmit": true },
+  "include": ["scripts/**/*.ts", "tests/**/*.ts", "src/lib/**/*.ts", "src/data/**/*.ts"]
+}

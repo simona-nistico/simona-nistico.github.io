@@ -1,0 +1,693 @@
+{
+  "profile": {
+    "name": "Simona Nisticò",
+    "siteTitle": "Simona Nisticò's notebook",
+    "role": "Post-doctoral researcher",
+    "department": "DIMES",
+    "university": "University of Calabria",
+    "lab": "AIDA Lab",
+    "heroNote": "hi, I'm Simona!",
+    "headline": "I make machine learning explain itself.",
+    "intro": "Post-doctoral researcher at DIMES, University of Calabria, and member of the AIDA Lab. I work on explainable AI: why a model takes a decision, why a data point is anomalous, and how federated learning stays reliable when data are scattered across clients.",
+    "highlights": [
+      "explainable AI",
+      "anomalous",
+      "federated learning"
+    ],
+    "portraitPath": "/images/profile.jpg",
+    "cvPath": "/cv/Nistico_CV.pdf",
+    "collab": {
+      "title": "Open to collaborations",
+      "text": "Research projects on explainable and trustworthy AI, visiting periods, workshops and editorial work: write to me."
+    },
+    "links": {
+      "email": "simona.nistico@dimes.unical.it",
+      "scholar": "https://scholar.google.com/citations?user=-tgD5i8AAAAJ",
+      "researchgate": "",
+      "dblp": "https://dblp.org/pid/240/9394.html",
+      "scopus": "https://www.scopus.com/authid/detail.uri?authorId=57208836255",
+      "orcid": "https://orcid.org/0000-0002-7386-2512",
+      "linkedin": "https://www.linkedin.com/in/simona-nistic%C3%B2-950314176/"
+    }
+  },
+  "theme": {
+    "palette": "quaderno",
+    "tokens": {
+      "pen": "#4B2FC0",
+      "marker": "#FFE45C",
+      "lilac": "#E5E0FB",
+      "circle": "#E5484D"
+    }
+  },
+  "metrics": {
+    "citations": null,
+    "hIndex": null,
+    "source": "",
+    "updatedAt": ""
+  },
+  "supervision": {
+    "bachelor": "10+",
+    "master": "8",
+    "phd": [
+      {
+        "name": "Jamsher Bhanbhro",
+        "topic": "Federated Learning",
+        "years": ""
+      }
+    ]
+  },
+  "research": [
+    {
+      "id": "explaining-models",
+      "title": "Explaining model decisions",
+      "since": 2021,
+      "text": "Which parts of an input drove a classifier's decision, and can we say it in words a person understands? From local explanations with self-generated semantic features to LLiMe, which uses large language models to write explanations that stay faithful to the classifier.",
+      "venues": "Machine Learning 2025, Neural Computing and Applications 2025, Discovery Science 2021 and 2024",
+      "illustration": "explain-models",
+      "imagePath": "",
+      "featured": true,
+      "order": 1
+    },
+    {
+      "id": "explaining-anomalies",
+      "title": "Explaining anomalies",
+      "since": null,
+      "text": "A point is flagged as an outlier: what would have to change for it to look normal? Explanations for single outliers and anomalous groups, and detectors explainable by design.",
+      "venues": "Machine Learning, Information Systems Frontiers, Array",
+      "illustration": "anomalies",
+      "imagePath": "",
+      "featured": false,
+      "order": 2
+    },
+    {
+      "id": "federated-learning",
+      "title": "Reliable federated learning",
+      "since": null,
+      "text": "Learning across clients whose data differ (non-IID), defending against combined poisoning attacks, and keeping the energy cost of training low.",
+      "venues": "Scientific Reports 2024, ADBIS 2025",
+      "illustration": "federated",
+      "imagePath": "",
+      "featured": false,
+      "order": 3
+    },
+    {
+      "id": "applied-deep-learning",
+      "title": "Applied deep learning",
+      "since": null,
+      "text": "Deep models for concrete problems: audio super-resolution with vision transformers, and detecting stuttering episodes in speech.",
+      "venues": "Journal of Intelligent Information Systems 2023",
+      "illustration": "audio",
+      "imagePath": "",
+      "featured": false,
+      "order": 4
+    }
+  ],
+  "publications": [
+    {
+      "id": "angiulli2025llime",
+      "key": "angiulli2025llime",
+      "year": 2025,
+      "title": "LLiMe: enhancing text classifier explanations with large language models",
+      "authors": [
+        "F. Angiulli",
+        "F. De Luca",
+        "F. Fassetti",
+        "S. Nisticò"
+      ],
+      "venue": "Machine Learning, 114(12)",
+      "type": "Journal",
+      "topic": "models",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@article{angiulli2025llime,\n  author = {Angiulli, F. and De Luca, F. and Fassetti, F. and Nistic{\\`o}, S.},\n  title = {{LLiMe}: enhancing text classifier explanations with large language models},\n  journal = {Machine Learning},\n  volume = {114},\n  number = {12},\n  year = {2025}\n}",
+      "featured": true,
+      "visible": true
+    },
+    {
+      "id": "bhanbhro2025magaclif",
+      "key": "bhanbhro2025magaclif",
+      "year": 2025,
+      "title": "MAGA-CLIF: Defending FL from combined poisoning attacks with marginal gain estimation",
+      "authors": [
+        "J. Bhanbhro",
+        "S. Nisticò"
+      ],
+      "venue": "European Conference on Advances in Databases and Information Systems (ADBIS), 457–466",
+      "type": "Conference",
+      "topic": "fl",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@inproceedings{bhanbhro2025magaclif,\n  author = {Bhanbhro, J. and Nistic{\\`o}, S.},\n  title = {{MAGA-CLIF}: Defending {FL} from combined poisoning attacks with marginal gain estimation},\n  booktitle = {European Conference on Advances in Databases and Information Systems ({ADBIS})},\n  pages = {457--466},\n  year = {2025}\n}",
+      "featured": true,
+      "visible": true
+    },
+    {
+      "id": "angiulli2025semantic",
+      "key": "angiulli2025semantic",
+      "year": 2025,
+      "title": "Improving local interpretable classifier explanations exploiting self-generated semantic features",
+      "authors": [
+        "F. Angiulli",
+        "F. Fassetti",
+        "S. Nisticò"
+      ],
+      "venue": "Neural Computing and Applications, 1–25",
+      "type": "Journal",
+      "topic": "models",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@article{angiulli2025semantic,\n  author = {Angiulli, F. and Fassetti, F. and Nistic{\\`o}, S.},\n  title = {Improving local interpretable classifier explanations exploiting self-generated semantic features},\n  journal = {Neural Computing and Applications},\n  pages = {1--25},\n  year = {2025}\n}",
+      "featured": true,
+      "visible": true
+    },
+    {
+      "id": "angiulli2025adversarial",
+      "key": "angiulli2025adversarial",
+      "year": 2025,
+      "title": "Adversarial Anomaly Explanation",
+      "authors": [
+        "F. Angiulli",
+        "F. Fassetti",
+        "S. Nisticò",
+        "L. Palopoli"
+      ],
+      "venue": "Information Systems Frontiers, 1–23",
+      "type": "Journal",
+      "topic": "anomalies",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@article{angiulli2025adversarial,\n  author = {Angiulli, F. and Fassetti, F. and Nistic{\\`o}, S. and Palopoli, L.},\n  title = {Adversarial Anomaly Explanation},\n  journal = {Information Systems Frontiers},\n  pages = {1--23},\n  year = {2025}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "angiulli2025aexad",
+      "key": "angiulli2025aexad",
+      "year": 2025,
+      "title": "Explaining anomalies through semi-supervised Autoencoders",
+      "authors": [
+        "F. Angiulli",
+        "F. Fassetti",
+        "L. Ferragina",
+        "S. Nisticò"
+      ],
+      "venue": "Array, 100537",
+      "type": "Journal",
+      "topic": "anomalies",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "https://github.com/AIDALab-DIMES/AE-XAD",
+      "bibtex": "@article{angiulli2025aexad,\n  author = {Angiulli, F. and Fassetti, F. and Ferragina, L. and Nistic{\\`o}, S.},\n  title = {Explaining anomalies through semi-supervised Autoencoders},\n  journal = {Array},\n  pages = {100537},\n  year = {2025}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "angiulli2025green",
+      "key": "angiulli2025green",
+      "year": 2025,
+      "title": "Explaining evolving outliers for uncovering key aspects of the green comparative advantage",
+      "authors": [
+        "F. Angiulli",
+        "F. Fassetti",
+        "S. Nisticò",
+        "L. Palopoli"
+      ],
+      "venue": "Array, 100518",
+      "type": "Journal",
+      "topic": "anomalies",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "https://github.com/AIDALab-DIMES/M2OE",
+      "bibtex": "@article{angiulli2025green,\n  author = {Angiulli, F. and Fassetti, F. and Nistic{\\`o}, S. and Palopoli, L.},\n  title = {Explaining evolving outliers for uncovering key aspects of the green comparative advantage},\n  journal = {Array},\n  pages = {100518},\n  year = {2025}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "scarcello2025ai",
+      "key": "scarcello2025ai",
+      "year": 2025,
+      "title": "Artificial Intelligence",
+      "authors": [
+        "F. Scarcello",
+        "S. Nisticò",
+        "L. Palopoli"
+      ],
+      "venue": "Encyclopedia of Bioinformatics and Computational Biology (2nd Edition)",
+      "type": "Book Chapter",
+      "topic": "applied",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@incollection{scarcello2025ai,\n  author = {Scarcello, F. and Nistic{\\`o}, S. and Palopoli, L.},\n  title = {Artificial Intelligence},\n  booktitle = {Encyclopedia of Bioinformatics and Computational Biology (2nd Edition)},\n  publisher = {Elsevier},\n  year = {2025}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "bhanbhro2024federated",
+      "key": "bhanbhro2024federated",
+      "year": 2024,
+      "title": "Issues in federated learning: some experiments and preliminary results",
+      "authors": [
+        "J. Bhanbhro",
+        "S. Nisticò",
+        "L. Palopoli"
+      ],
+      "venue": "Scientific Reports, 14(1), 1–15",
+      "type": "Journal",
+      "topic": "fl",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@article{bhanbhro2024federated,\n  author = {Bhanbhro, J. and Nistic{\\`o}, S. and Palopoli, L.},\n  title = {Issues in federated learning: some experiments and preliminary results},\n  journal = {Scientific Reports},\n  volume = {14},\n  number = {1},\n  pages = {1--15},\n  year = {2024}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "angiulli2024subspace",
+      "key": "angiulli2024subspace",
+      "year": 2024,
+      "title": "Explaining outliers and anomalous groups via subspace density contrastive loss",
+      "authors": [
+        "F. Angiulli",
+        "F. Fassetti",
+        "S. Nisticò",
+        "L. Palopoli"
+      ],
+      "venue": "Machine Learning, 113(10), 7565–7589",
+      "type": "Journal",
+      "topic": "anomalies",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "https://github.com/AIDALab-DIMES/M2OE",
+      "bibtex": "@article{angiulli2024subspace,\n  author = {Angiulli, F. and Fassetti, F. and Nistic{\\`o}, S. and Palopoli, L.},\n  title = {Explaining outliers and anomalous groups via subspace density contrastive loss},\n  journal = {Machine Learning},\n  volume = {113},\n  number = {10},\n  pages = {7565--7589},\n  year = {2024}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "angiulli2024llm",
+      "key": "angiulli2024llm",
+      "year": 2024,
+      "title": "Large Language Models-Based Local Explanations of Text Classifiers",
+      "authors": [
+        "F. Angiulli",
+        "F. De Luca",
+        "F. Fassetti",
+        "S. Nisticò"
+      ],
+      "venue": "International Conference on Discovery Science (DS), 19–35",
+      "type": "Conference",
+      "topic": "models",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@inproceedings{angiulli2024llm,\n  author = {Angiulli, F. and De Luca, F. and Fassetti, F. and Nistic{\\`o}, S.},\n  title = {Large Language Models-Based Local Explanations of Text Classifiers},\n  booktitle = {International Conference on Discovery Science ({DS})},\n  pages = {19--35},\n  year = {2024}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "ferragina2024clustering",
+      "key": "ferragina2024clustering",
+      "year": 2024,
+      "title": "A Clustering-based Approach for Interpreting Black-box Models",
+      "authors": [
+        "L. Ferragina",
+        "S. Nisticò"
+      ],
+      "venue": "CEUR Workshop Proceedings, 3741, 595–603",
+      "type": "Conference",
+      "topic": "models",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@inproceedings{ferragina2024clustering,\n  author = {Ferragina, L. and Nistic{\\`o}, S.},\n  title = {A Clustering-based Approach for Interpreting Black-box Models},\n  booktitle = {CEUR Workshop Proceedings},\n  volume = {3741},\n  pages = {595--603},\n  year = {2024}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "nistico2023reliable",
+      "key": "nistico2023reliable",
+      "year": 2023,
+      "title": "Towards reliable machine learning",
+      "authors": [
+        "S. Nisticò"
+      ],
+      "venue": "European Conference on Advances in Databases and Information Systems (ADBIS), 631–638",
+      "type": "Conference",
+      "topic": "fl",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@inproceedings{nistico2023reliable,\n  author = {Nistic{\\`o}, S.},\n  title = {Towards reliable machine learning},\n  booktitle = {European Conference on Advances in Databases and Information Systems ({ADBIS})},\n  pages = {631--638},\n  year = {2023}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "angiulli2023counterfactuals",
+      "key": "angiulli2023counterfactuals",
+      "year": 2023,
+      "title": "Counterfactuals explanations for outliers via subspaces density contrastive loss",
+      "authors": [
+        "F. Angiulli",
+        "F. Fassetti",
+        "S. Nisticò",
+        "L. Palopoli"
+      ],
+      "venue": "International Conference on Discovery Science (DS), 159–173",
+      "type": "Conference",
+      "topic": "anomalies",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "https://github.com/AIDALab-DIMES/M2OE",
+      "bibtex": "@inproceedings{angiulli2023counterfactuals,\n  author = {Angiulli, F. and Fassetti, F. and Nistic{\\`o}, S. and Palopoli, L.},\n  title = {Counterfactuals explanations for outliers via subspaces density contrastive loss},\n  booktitle = {International Conference on Discovery Science ({DS})},\n  pages = {159--173},\n  year = {2023}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "nistico2023audio",
+      "key": "nistico2023audio",
+      "year": 2023,
+      "title": "Audio super-resolution via vision transformer",
+      "authors": [
+        "S. Nisticò",
+        "L. Palopoli",
+        "A. P. Romano"
+      ],
+      "venue": "Journal of Intelligent Information Systems, 1–15",
+      "type": "Journal",
+      "topic": "applied",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@article{nistico2023audio,\n  author = {Nistic{\\`o}, S. and Palopoli, L. and Romano, A. P.},\n  title = {Audio super-resolution via vision transformer},\n  journal = {Journal of Intelligent Information Systems},\n  pages = {1--15},\n  year = {2023}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "angiulli2022masking",
+      "key": "angiulli2022masking",
+      "year": 2022,
+      "title": "Outlier explanation through masking models",
+      "authors": [
+        "F. Angiulli",
+        "F. Fassetti",
+        "S. Nisticò",
+        "L. Palopoli"
+      ],
+      "venue": "European Conference on Advances in Databases and Information Systems (ADBIS), 392–406",
+      "type": "Conference",
+      "topic": "anomalies",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@inproceedings{angiulli2022masking,\n  author = {Angiulli, F. and Fassetti, F. and Nistic{\\`o}, S. and Palopoli, L.},\n  title = {Outlier explanation through masking models},\n  booktitle = {European Conference on Advances in Databases and Information Systems ({ADBIS})},\n  pages = {392--406},\n  year = {2022}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "angiulli2022generator",
+      "key": "angiulli2022generator",
+      "year": 2022,
+      "title": "A Semi-automatic Data Generator for Query Answering",
+      "authors": [
+        "F. Angiulli",
+        "A. Del Prete",
+        "F. Fassetti",
+        "S. Nisticò"
+      ],
+      "venue": "International Symposium on Methodologies for Intelligent Systems (ISMIS), 106–114",
+      "type": "Conference",
+      "topic": "applied",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@inproceedings{angiulli2022generator,\n  author = {Angiulli, F. and Del Prete, A. and Fassetti, F. and Nistic{\\`o}, S.},\n  title = {A Semi-automatic Data Generator for Query Answering},\n  booktitle = {International Symposium on Methodologies for Intelligent Systems ({ISMIS})},\n  pages = {106--114},\n  year = {2022}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "angiulli2021local",
+      "key": "angiulli2021local",
+      "year": 2021,
+      "title": "Finding local explanations through masking models",
+      "authors": [
+        "F. Angiulli",
+        "F. Fassetti",
+        "S. Nisticò"
+      ],
+      "venue": "International Conference on Intelligent Data Engineering and Automated Learning (IDEAL)",
+      "type": "Conference",
+      "topic": "models",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@inproceedings{angiulli2021local,\n  author = {Angiulli, F. and Fassetti, F. and Nistic{\\`o}, S.},\n  title = {Finding local explanations through masking models},\n  booktitle = {International Conference on Intelligent Data Engineering and Automated Learning ({IDEAL})},\n  year = {2021}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "angiulli2021semantic",
+      "key": "angiulli2021semantic",
+      "year": 2021,
+      "title": "Local interpretable classifier explanations with self-generated semantic features",
+      "authors": [
+        "F. Angiulli",
+        "F. Fassetti",
+        "S. Nisticò"
+      ],
+      "venue": "International Conference on Discovery Science (DS), 401–410",
+      "type": "Conference",
+      "topic": "models",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@inproceedings{angiulli2021semantic,\n  author = {Angiulli, F. and Fassetti, F. and Nistic{\\`o}, S.},\n  title = {Local interpretable classifier explanations with self-generated semantic features},\n  booktitle = {International Conference on Discovery Science ({DS})},\n  pages = {401--410},\n  year = {2021}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "fassetti2019stuttering",
+      "key": "fassetti2019stuttering",
+      "year": 2019,
+      "title": "Learning and detecting stuttering disorders",
+      "authors": [
+        "F. Fassetti",
+        "I. Fassetti",
+        "S. Nisticò"
+      ],
+      "venue": "IFIP International Conference on Artificial Intelligence Applications and Innovations (AIAI)",
+      "type": "Conference",
+      "topic": "applied",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@inproceedings{fassetti2019stuttering,\n  author = {Fassetti, F. and Fassetti, I. and Nistic{\\`o}, S.},\n  title = {Learning and detecting stuttering disorders},\n  booktitle = {IFIP International Conference on Artificial Intelligence Applications and Innovations ({AIAI})},\n  year = {2019}\n}",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "fassetti2019stream",
+      "key": "fassetti2019stream",
+      "year": 2019,
+      "title": "Stream analysis for detecting stuttering episodes",
+      "authors": [
+        "F. Fassetti",
+        "I. Fassetti",
+        "S. Nisticò"
+      ],
+      "venue": "ExLing 2019, 25, 77",
+      "type": "Conference",
+      "topic": "applied",
+      "doi": "",
+      "url": "",
+      "pdf": "",
+      "code": "",
+      "bibtex": "@inproceedings{fassetti2019stream,\n  author = {Fassetti, F. and Fassetti, I. and Nistic{\\`o}, S.},\n  title = {Stream analysis for detecting stuttering episodes},\n  booktitle = {ExLing 2019},\n  volume = {25},\n  pages = {77},\n  year = {2019}\n}",
+      "featured": false,
+      "visible": true
+    }
+  ],
+  "topics": [
+    {
+      "id": "models",
+      "label": "Explaining models",
+      "order": 1
+    },
+    {
+      "id": "anomalies",
+      "label": "Explaining anomalies",
+      "order": 2
+    },
+    {
+      "id": "fl",
+      "label": "Reliable FL",
+      "order": 3
+    },
+    {
+      "id": "applied",
+      "label": "Applied",
+      "order": 4
+    }
+  ],
+  "news": [
+    {
+      "id": "2025-03-fair",
+      "date": "2025-03-24",
+      "text": "2nd FAIR Spoke 9 Workshop on Green-Aware AI, Rende.",
+      "url": "",
+      "visible": true
+    },
+    {
+      "id": "2025-05-postdoc",
+      "date": "2025-05-01",
+      "text": "Started as Post-doctoral Researcher at DIMES, University of Calabria.",
+      "url": "",
+      "visible": true
+    },
+    {
+      "id": "2025-09-caima",
+      "date": "2025-09-23",
+      "text": "Co-organised CAIMA 2025, the 1st Workshop on Cooperative AI Models and Applications, co-located with ADBIS 2025.",
+      "url": "https://events.dimes.unical.it/caima-2025/",
+      "visible": true
+    },
+    {
+      "id": "2025-09-ecm",
+      "date": "2025-09-01",
+      "text": "Started teaching Elements of Computational Mathematics as course instructor, BSc in Computer Engineering.",
+      "url": "/teaching/",
+      "visible": true
+    },
+    {
+      "id": "2025-10-green-aware",
+      "date": "2025-10-25",
+      "text": "Co-organised Green-Aware 2025, the 2nd Workshop on Green-Aware Artificial Intelligence, co-located with ECAI 2025.",
+      "url": "https://green-aware2025.web.app/",
+      "visible": true
+    }
+  ],
+  "workshops": [
+    {
+      "id": "green-aware-2025",
+      "title": "Green-Aware 2025",
+      "description": "2nd Workshop on Green-Aware Artificial Intelligence, co-located with ECAI 2025.",
+      "role": "Co-organiser",
+      "date": "2025-10-25",
+      "url": "https://green-aware2025.web.app/",
+      "urlLabel": "Workshop website",
+      "order": 1
+    },
+    {
+      "id": "caima-2025",
+      "title": "CAIMA 2025",
+      "description": "1st Workshop on Cooperative AI Models and Applications, co-located with ADBIS 2025.",
+      "role": "Co-organiser",
+      "date": "2025-09-23",
+      "url": "https://events.dimes.unical.it/caima-2025/",
+      "urlLabel": "Workshop website",
+      "order": 2
+    },
+    {
+      "id": "fair-spoke-9-2025",
+      "title": "FAIR Spoke 9 workshop",
+      "description": "2nd FAIR Spoke Workshop on Green-Aware AI, Rende, 24–25 March 2025.",
+      "role": "",
+      "date": "2025-03-24",
+      "url": "https://fondazione-fair.it/wp-content/uploads/2025/03/Fair-workshop-spoke-9-programma.pdf",
+      "urlLabel": "Programme",
+      "order": 3
+    }
+  ],
+  "committees": [],
+  "reviewing": [],
+  "courses": [
+    {
+      "id": "elements-of-computational-mathematics",
+      "name": "Elements of Computational Mathematics",
+      "degree": "BSc in Computer Engineering",
+      "institution": "DIMES, University of Calabria",
+      "role": "Teacher",
+      "url": "https://www.unical.it/storage/cds/47758/activities/203465/?lang=en",
+      "academicYears": [
+        "2025–26",
+        "2026–27"
+      ],
+      "order": 1
+    },
+    {
+      "id": "advanced-architecture-of-processing-and-programming-systems",
+      "name": "Advanced Architecture of Processing and Programming Systems",
+      "degree": "MSc in Computer Engineering",
+      "institution": "DIMES, University of Calabria",
+      "role": "Teaching Assistant",
+      "url": "https://www.unical.it/storage/cds/33547/activities/149891/",
+      "academicYears": [
+        "2023–24",
+        "2024–25"
+      ],
+      "order": 2
+    },
+    {
+      "id": "fundamentals-of-programming-i",
+      "name": "Fundamentals of Programming I",
+      "degree": "BSc in Computer Engineering",
+      "institution": "DIMES, University of Calabria",
+      "role": "Teaching Assistant",
+      "url": "https://www.unical.it/storage/cds/32349/activities/149743/",
+      "academicYears": [
+        "2023–24",
+        "2024–25"
+      ],
+      "order": 3
+    },
+    {
+      "id": "theoretical-computer-science",
+      "name": "Theoretical Computer Science",
+      "degree": "MSc in Computer Engineering",
+      "institution": "DIMES, University of Calabria",
+      "role": "Teaching Assistant",
+      "url": "https://www.unical.it/storage/cds/18746/activities/119032/",
+      "academicYears": [
+        "2023–24"
+      ],
+      "order": 4
+    },
+    {
+      "id": "logic-circuits-and-computer-organization",
+      "name": "Logic Circuits and Computer Organization",
+      "degree": "BSc in Computer Engineering",
+      "institution": "DIMES, University of Calabria",
+      "role": "Teaching Assistant",
+      "url": "https://www.unical.it/storage/cds/12325/activities/99128/",
+      "academicYears": [
+        "2020–21",
+        "2021–22",
+        "2022–23"
+      ],
+      "order": 5
+    }
+  ],
+  "theses": []
+}
