@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router'
-import { Home } from './pages/home/home'
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', component: Home },
+  // Loaded apart like the other pages: starting the app and showing the page stay two short tasks, not one long one.
+  { path: '', pathMatch: 'full', loadComponent: () => import('./pages/home/home').then(m => m.Home) },
   { path: 'publications', loadComponent: () => import('./pages/publications/publications').then(m => m.Publications) },
   { path: 'service', loadComponent: () => import('./pages/service/service').then(m => m.Service) },
   { path: 'teaching', loadComponent: () => import('./pages/teaching/teaching').then(m => m.Teaching) },

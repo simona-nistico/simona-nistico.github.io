@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing'
+import { PALETTES, themeVariables } from '../../lib/theme'
 import { ContentGateway } from './content-gateway'
 import { ContentStore, SNAPSHOT } from './content-store'
 import { FakeGateway } from './testing'
@@ -28,5 +29,19 @@ describe('themeService', () => {
     theme.preview.set(null)
     TestBed.tick()
     expect(pen()).toBe('#0B5C8A')
+  })
+
+  it('leaves alone the colours that are already there', () => {
+    TestBed.configureTestingModule({ providers: [
+      { provide: ContentGateway, useClass: FakeGateway },
+      { provide: SNAPSHOT, useValue: { profile: { name: 'x' } } },
+    ] })
+    const { style } = document.documentElement
+    for (const [name, value] of Object.entries(themeVariables({ palette: 'quaderno', tokens: PALETTES.quaderno.tokens }))) { style.setProperty(name, value) }
+    const write = vi.spyOn(style, 'setProperty')
+    TestBed.inject(ThemeService)
+    TestBed.tick()
+    expect(write).not.toHaveBeenCalled()
+    write.mockRestore()
   })
 })

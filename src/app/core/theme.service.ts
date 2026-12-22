@@ -15,7 +15,10 @@ export class ThemeService {
     effect(() => {
       const tried = this.preview()
       const theme = tried ? { palette: tried, tokens: PALETTES[tried].tokens } : this.store.content().theme
-      for (const [name, value] of Object.entries(themeVariables(theme))) { this.root.style.setProperty(name, value) }
+      for (const [name, value] of Object.entries(themeVariables(theme))) {
+        // Writing even the same value makes the browser style the whole page again.
+        if (this.root.style.getPropertyValue(name) !== value) { this.root.style.setProperty(name, value) }
+      }
     })
   }
 }

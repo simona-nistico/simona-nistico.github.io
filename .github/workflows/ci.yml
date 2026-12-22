@@ -48,3 +48,11 @@ jobs:
       - run: pnpm build
       - name: Lighthouse (mobile, every score >= 90)
         run: npx --yes @lhci/cli@0.16.1 autorun
+      - name: Keep the Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: lighthouse
+          path: .lighthouseci
+          include-hidden-files: true
+          retention-days: 7
