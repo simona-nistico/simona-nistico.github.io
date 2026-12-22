@@ -1,11 +1,11 @@
 rules_version = '2';
 
 // Everyone reads the content of the site, only its owner changes it. Everything else is closed.
-// Replace REPLACE_WITH_ADMIN_UID with the "User UID" shown in Firebase console, Authentication, Users.
+// The id in isAdmin is the "User UID" shown in Firebase console, Authentication, Users.
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
-      return request.auth != null && request.auth.uid == 'REPLACE_WITH_ADMIN_UID';
+      return request.auth != null && request.auth.uid == 'munZshmE56eaucuTEpl3LR1LtIL2';
     }
 
     match /site/{id} {

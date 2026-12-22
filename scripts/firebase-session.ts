@@ -5,8 +5,11 @@ import { createInterface } from 'node:readline/promises'
 import { Writable } from 'node:stream'
 import { deleteApp, initializeApp } from 'firebase/app'
 import { getAuth, signInWithEmailAndPassword } from 'firebase/auth'
-import { getFirestore } from 'firebase/firestore/lite'
+import { getFirestore, setLogLevel } from 'firebase/firestore/lite'
 import { firebaseConfig } from '../src/firebase.config'
+
+// The scripts report refusals themselves; the log of the SDK would bury their lines.
+setLogLevel('silent')
 
 export interface Session { app: FirebaseApp, db: Firestore, close: () => Promise<void> }
 
