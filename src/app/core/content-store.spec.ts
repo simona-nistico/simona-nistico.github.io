@@ -64,4 +64,39 @@ describe('contentStore', () => {
     await Promise.all([store.start(), store.start()])
     expect(gateway.listens).toBe(1)
   })
+
+  it('refreshes the content once without staying connected', async () => {
+    gateway.stored = live
+    await store.refresh()
+    expect(store.content().profile.name).toBe('Live')
+    expect(store.live()).toBe('static')
+    expect(gateway.listens).toBe(0)
+  })
+
+  it('ignores a refresh that arrives after live content', async () => {
+    let answer: (raw: unknown) => void = () => {}
+    gateway.read = () => new Promise((resolve) => { answer = resolve })
+    const refreshed = store.refresh()
+    await store.start()
+    gateway.push(live)
+    answer({ profile: { name: 'Late' } })
+    await refreshed
+    expect(store.content().profile.name).toBe('Live')
+  })
+
+  it('keeps the content when a refresh fails or finds an empty database', async () => {
+    await store.refresh()
+    expect(store.content().profile.name).toBe('Built')
+    gateway.read = () => Promise.reject(new Error('blocked'))
+    await store.refresh()
+    expect(store.content().profile.name).toBe('Built')
+    expect(store.live()).toBe('static')
+  })
+
+  it('does not refresh while Firebase is not configured', async () => {
+    gateway.configured = false
+    gateway.stored = live
+    await store.refresh()
+    expect(store.content().profile.name).toBe('Built')
+  })
 })

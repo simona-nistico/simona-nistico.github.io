@@ -4,6 +4,9 @@ import { ContentStore } from './core/content-store'
 import { ThemeService } from './core/theme.service'
 import { SiteHeader } from './shared/site-header'
 
+/** Following the database needs the full SDK, which is heavy: it waits until the page has been open for a while. */
+export const LIVE_AFTER = 10_000
+
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, SiteHeader],
@@ -22,7 +25,12 @@ export class App {
     inject(ThemeService)
     afterNextRender(() => {
       if (router.url.startsWith('/admin') || location.pathname.startsWith('/admin')) { void store.start() }
-      else { whenIdle(() => void store.start()) }
+      else {
+        whenIdle(() => {
+          void store.refresh()
+          setTimeout(() => void store.start(), LIVE_AFTER)
+        })
+      }
     })
   }
 }

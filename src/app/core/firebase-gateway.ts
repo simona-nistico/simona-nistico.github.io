@@ -17,6 +17,17 @@ export class FirebaseGateway extends ContentGateway {
     return this.connection
   }
 
+  /** Uses the light version of the SDK, which does not slow down the first view of a page. */
+  async read(): Promise<unknown> {
+    const [{ collection, doc, getDoc, getDocs, getFirestore }, app] = await Promise.all([import('firebase/firestore/lite'), firebaseApp()])
+    const db = getFirestore(app)
+    const parts = await Promise.all([
+      ...SITE_DOCS.map(async id => [id, (await getDoc(doc(db, 'site', id))).data()] as const),
+      ...COLLECTIONS.map(async name => [name, (await getDocs(collection(db, name))).docs.map(d => ({ ...d.data(), id: d.id }))] as const),
+    ])
+    return Object.fromEntries(parts)
+  }
+
   async listen(onData: (raw: unknown) => void, onError: (e: Error) => void): Promise<() => void> {
     const { sdk, db } = await this.connect()
     const parts: string[] = [...SITE_DOCS, ...COLLECTIONS]

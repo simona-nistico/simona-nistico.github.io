@@ -21,6 +21,18 @@ export class ContentStore {
   readonly content = computed(() => publicContent(this.data()))
   readonly live = this.status.asReadonly()
 
+  /** Brings the page up to date once. Whatever goes wrong, the content already on the page stays. */
+  async refresh(): Promise<void> {
+    if (!this.gateway.configured) { return }
+    try {
+      const raw = await this.gateway.read()
+      if (this.status() === 'static' && (raw as { profile?: unknown }).profile) { this.data.set(normalizeContent(raw)) }
+    }
+    catch (e) {
+      console.warn('Updated content is not available:', (e as Error).message)
+    }
+  }
+
   /** Follows the database. Whatever goes wrong, the content already on the page stays. */
   start(): Promise<void> {
     this.started ??= this.connect()

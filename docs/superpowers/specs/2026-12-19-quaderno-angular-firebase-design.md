@@ -78,7 +78,7 @@ Simona ha scelto la 1, chiedendo di mantenere GitHub Pages invece di Firebase Ho
 Problema: GitHub Pages serve file statici, e un'app che carica tutto da Firestore nel browser apparirebbe vuota a motori di ricerca, anteprime social e Lighthouse. La soluzione ha tre parti:
 
 - **Prerender al build.** Angular genera l'HTML di `/`, `/publications/`, `/service/` e `/teaching/`. Il build legge i contenuti da Firestore; se Firestore non risponde, usa un file di dati di riserva (`seed.json`) nel repository.
-- **Aggiornamento dal vivo.** Nel browser, l'app si idrata e apre i listener Firestore: le modifiche dell'admin compaiono subito ai visitatori, anche prima del rebuild.
+- **Aggiornamento dal vivo.** Nel browser, l'app si idrata e apre i listener Firestore: le modifiche dell'admin compaiono subito ai visitatori, anche prima del rebuild. Dal 2026-12-22, per non rallentare la prima visualizzazione, le pagine pubbliche leggono prima i contenuti una volta con la versione leggera dell'SDK e aprono i listener dopo 10 secondi.
 - **Rebuild periodico.** Un workflow GitHub Actions ricostruisce e ripubblica a ogni push su `main`, ogni notte e a mano (`workflow_dispatch`). Così l'HTML prerenderizzato, quello che vedono i motori di ricerca, insegue i contenuti entro 24 ore.
 
 Le rotte `/admin` non vengono prerenderizzate. `404.html` è una copia dell'app, in modo che i link diretti all'admin funzionino su GitHub Pages.

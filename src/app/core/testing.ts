@@ -12,8 +12,12 @@ export class FakeGateway extends ContentGateway {
   batches: { path: string, data: object }[][] = []
   removed: string[] = []
   failWith: unknown = null
+  /** What a single reading finds. */
+  stored: unknown = {}
   private onData: (raw: unknown) => void = () => {}
   private onError: (e: Error) => void = () => {}
+
+  async read(): Promise<unknown> { return this.stored }
 
   async listen(onData: (raw: unknown) => void, onError: (e: Error) => void): Promise<() => void> {
     this.listens++
