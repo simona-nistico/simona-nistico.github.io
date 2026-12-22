@@ -151,6 +151,7 @@ Si seguono i token, la tipografia, i componenti e le regole responsive della boz
 Nel mock-up non c'è una tavola per questa pagina: segue le altre per analogia.
 
 - **Apertura:** appunto a mano, H1 "Teaching" e una frase introduttiva.
+- **Ordine delle sezioni** (dal 2026-12-22): PhD co-supervision, Thesis supervision, Courses, Available thesis topics. Sotto i numeri delle tesi, se ci sono argomenti disponibili, un collegamento porta al loro riquadro.
 - **Courses:** elenco nello stile dell'elenco pubblicazioni, cioè riquadro bianco e righe tratteggiate.
   - Ogni riga ha a sinistra gli anni accademici in `--pen`, poi il nome del corso (con link alla pagina del corso, se c'è), il corso di laurea e l'istituzione in corsivo.
   - Il ruolo ("Teacher" o "Teaching assistant") compare come etichetta piccola.

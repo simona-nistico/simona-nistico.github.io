@@ -27,6 +27,7 @@ describe('teaching', () => {
   it('hides supervision when there is nothing to say', async () => {
     const el = await page({ supervision: { bachelor: '', master: '', phd: [] } })
     expect(el.textContent).not.toContain('Thesis supervision')
+    expect(el.textContent).not.toContain('PhD co-supervision')
   })
   it('lists the available thesis topics', async () => {
     const topic = { id: 'a', title: 'First topic', description: 'What it is about.', level: 'Master', visible: true, order: 2 }
@@ -42,5 +43,23 @@ describe('teaching', () => {
     const el = await page({ theses: [] })
     expect(el.textContent).not.toContain('Available thesis topics')
     expect(el.textContent).toContain('Interested in a thesis? Write to me.')
+  })
+  const theses = [{ id: 'a', title: 'A topic', visible: true, order: 1 }]
+  it('goes from PhD students to theses, courses and available topics', async () => {
+    const el = await page({ theses })
+    expect([...el.querySelectorAll('.section h2')].map(h => h.textContent)).toEqual(
+      ['PhD co-supervision', 'Thesis supervision', 'Courses', 'Available thesis topics'],
+    )
+  })
+  it('points from the supervised theses to the available topics', async () => {
+    const el = await page({ theses })
+    const section = el.querySelector('[aria-labelledby="theses-title"]')
+    expect(section?.textContent).toContain('Interested in being supervised? Take a look at the available topics.')
+    const href = section?.querySelector('a')?.getAttribute('href') ?? ''
+    expect(el.querySelector(href.slice(href.indexOf('#')))?.textContent).toBe('Available thesis topics')
+  })
+  it('does not point to topics that are not there', async () => {
+    const el = await page({ theses: [] })
+    expect(el.textContent).not.toContain('Interested in being supervised?')
   })
 })

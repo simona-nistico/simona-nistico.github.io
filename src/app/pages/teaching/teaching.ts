@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core'
+import { RouterLink } from '@angular/router'
 import { sortCourses, thesisLevel } from '../../../lib/view'
 import { ContentStore } from '../../core/content-store'
 import { SeoService } from '../../core/seo.service'
@@ -6,13 +7,39 @@ import { CollabBox } from '../../shared/collab-box'
 
 @Component({
   selector: 'app-teaching',
-  imports: [CollabBox],
+  imports: [CollabBox, RouterLink],
   template: `
     <section class="page-head" aria-labelledby="teaching-title">
       <p class="hand" aria-hidden="true">what I teach, and with whom</p>
       <h1 id="teaching-title" class="h1">Teaching</h1>
       <p class="lead">Courses at the {{ profile().university }} and the theses I supervise.</p>
     </section>
+    @if (supervision().phd.length) {
+      <section class="section" aria-labelledby="phd-title">
+        <div class="section-head"><h2 id="phd-title" class="h2">PhD co-supervision</h2></div>
+        <div class="flow">
+          @for (p of supervision().phd; track $index) {
+            <article class="sticky">
+              <strong>{{ p.name }}</strong>
+              @if (p.topic) { <p>{{ p.topic }}</p> }
+              @if (p.years) { <p class="venue">{{ p.years }}</p> }
+            </article>
+          }
+        </div>
+      </section>
+    }
+    @if (supervision().bachelor || supervision().master) {
+      <section class="section" aria-labelledby="theses-title">
+        <div class="section-head"><h2 id="theses-title" class="h2">Thesis supervision</h2></div>
+        <div class="metrics">
+          @if (supervision().bachelor) { <div><strong>{{ supervision().bachelor }}</strong> bachelor's theses</div> }
+          @if (supervision().master) { <div><strong>{{ supervision().master }}</strong> master's theses</div> }
+        </div>
+        @if (theses().length) {
+          <p class="invite">Interested in being supervised? <a [routerLink]="[]" fragment="topics-title">Take a look at the available topics</a>.</p>
+        }
+      </section>
+    }
     @if (courses().length) {
       <section class="section" aria-labelledby="courses-title">
         <div class="section-head"><h2 id="courses-title" class="h2">Courses</h2></div>
@@ -32,27 +59,6 @@ import { CollabBox } from '../../shared/collab-box'
             </article>
           }
         </div>
-      </section>
-    }
-    @if (supervises()) {
-      <section class="section" aria-labelledby="theses-title">
-        <div class="section-head"><h2 id="theses-title" class="h2">Thesis supervision</h2></div>
-        <div class="metrics">
-          @if (supervision().bachelor) { <div><strong>{{ supervision().bachelor }}</strong> bachelor's theses</div> }
-          @if (supervision().master) { <div><strong>{{ supervision().master }}</strong> master's theses</div> }
-        </div>
-        @if (supervision().phd.length) {
-          <h3 class="h3 phd">PhD co-supervision</h3>
-          <div class="flow">
-            @for (p of supervision().phd; track $index) {
-              <article class="sticky">
-                <strong>{{ p.name }}</strong>
-                @if (p.topic) { <p>{{ p.topic }}</p> }
-                @if (p.years) { <p class="venue">{{ p.years }}</p> }
-              </article>
-            }
-          </div>
-        }
       </section>
     }
     @if (theses().length) {
@@ -82,7 +88,7 @@ import { CollabBox } from '../../shared/collab-box'
     .about h3 { margin-bottom: 4px; font: 700 23px/1.25 var(--font-head); }
     .role { align-self: flex-start; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px; font: 700 15px/1.3 var(--font-head); }
     .lead-role { background: var(--lilac); }
-    .phd { margin: 32px 0 20px; }
+    .invite { margin-top: 20px; }
     .sticky { flex-grow: 0; }
     @media (max-width: 700px) {
       .course { gap: 8px; }
@@ -100,10 +106,6 @@ export class Teaching {
   protected readonly theses = computed(() => this.content().theses)
   protected readonly level = thesisLevel
   protected readonly supervision = computed(() => this.content().supervision)
-  protected readonly supervises = computed(() => {
-    const s = this.supervision()
-    return !!(s.bachelor || s.master || s.phd.length)
-  })
 
   constructor() {
     const { name, university } = this.profile()
