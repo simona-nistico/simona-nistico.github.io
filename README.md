@@ -20,7 +20,7 @@ Finché Firebase non è configurato il sito funziona lo stesso, con i contenuti 
 | Topics | linguette della pagina Publications |
 | News | note della homepage |
 | Service | workshop, comitati di programma, riviste |
-| Teaching | corsi, tesi e dottorandi |
+| Teaching | argomenti di tesi disponibili, corsi, tesi seguite e dottorandi |
 | Metrics | citazioni e h-index |
 | Theme | colori del sito |
 

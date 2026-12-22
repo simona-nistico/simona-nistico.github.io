@@ -27,7 +27,7 @@ describe('buildSeed', () => {
   })
   it('leaves unknown data empty instead of inventing it', () => {
     expect(s.metrics).toMatchObject({ citations: null, hIndex: null })
-    expect([s.committees, s.reviewing]).toEqual([[], []])
+    expect([s.committees, s.reviewing, s.theses]).toEqual([[], [], []])
     expect(s.profile.links.researchgate).toBe('')
     expect(s.workshops[2].role).toBe('')
     expect(JSON.stringify({ ...s, publications: [] })).not.toMatch(/\[(?:N|H|Your|Conference|Journal)/)

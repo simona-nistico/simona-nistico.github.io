@@ -211,6 +211,7 @@ export function buildSeed(): SiteContent {
       academicYears: c.academicYears,
       order: i + 1,
     })),
+    theses: [],
   }
 }
 

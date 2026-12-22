@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { teaching } from '../src/data/teaching'
 
 describe('teaching data', () => {
-  it('lists Elements of Computational Mathematics as the only instructor course', () => {
-    const instructor = teaching.courses.filter(c => c.role === 'Instructor')
-    expect(instructor.map(c => c.name)).toEqual(['Elements of Computational Mathematics'])
-    expect(instructor[0].academicYears).toEqual(['2025–26', '2026–27'])
+  it('lists Elements of Computational Mathematics as the only course held as teacher', () => {
+    const held = teaching.courses.filter(c => c.role === 'Teacher')
+    expect(held.map(c => c.name)).toEqual(['Elements of Computational Mathematics'])
+    expect(held[0].academicYears).toEqual(['2025–26', '2026–27'])
   })
 
   it('keeps Theoretical Computer Science as teaching assistant only, 2023–24', () => {

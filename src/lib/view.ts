@@ -1,4 +1,4 @@
-import type { Course, NewsItem, PublicationItem, Research, Topic } from './content'
+import type { Course, NewsItem, PublicationItem, Research, ThesisTopic, Topic } from './content'
 
 const plain = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 
@@ -70,7 +70,7 @@ export function monthYear(iso: string): string {
 
 export function sortCourses(courses: Course[]): Course[] {
   const latest = (c: Course): string => [...c.academicYears].sort().at(-1) ?? ''
-  const rank = (c: Course): number => (c.role === 'Instructor' ? 0 : 1)
+  const rank = (c: Course): number => (c.role === 'Teacher' ? 0 : 1)
   return [...courses].sort((a, b) => rank(a) - rank(b) || latest(b).localeCompare(latest(a)) || a.order - b.order)
 }
 
@@ -97,4 +97,8 @@ export function linkLabel(url: string): string {
   }
   try { return new URL(url).hostname.replace(/^www\./, '') }
   catch { return 'Link' }
+}
+
+export function thesisLevel(level: ThesisTopic['level']): string {
+  return level ? `${level}'s` : 'Bachelor\'s or master\'s'
 }

@@ -153,12 +153,13 @@ Nel mock-up non c'è una tavola per questa pagina: segue le altre per analogia.
 - **Apertura:** appunto a mano, H1 "Teaching" e una frase introduttiva.
 - **Courses:** elenco nello stile dell'elenco pubblicazioni, cioè riquadro bianco e righe tratteggiate.
   - Ogni riga ha a sinistra gli anni accademici in `--pen`, poi il nome del corso (con link alla pagina del corso, se c'è), il corso di laurea e l'istituzione in corsivo.
-  - Il ruolo ("Instructor" o "Teaching assistant") compare come etichetta piccola.
+  - Il ruolo ("Teacher" o "Teaching assistant") compare come etichetta piccola.
   - Prima i corsi da docente, poi gli altri; dentro ciascun gruppo, dall'anno più recente.
 - **Thesis supervision:**
   - il numero di tesi triennali e magistrali seguite, come metriche grandi nello stile della riga metriche;
   - i dottorandi co-seguiti come note adesive (nome, tema, anni).
   - Senza voci, il blocco non si mostra.
+- **Available thesis topics** (aggiunto il 2026-12-22): riquadro bianco con titolo, descrizione e livello di ogni argomento, dalla collezione `theses` gestita nell'admin. Senza voci visibili, il blocco non si mostra.
 - **Chiusura:** un riquadro "Open to collaborations" senza pillole, con un testo per gli studenti: "Interested in a thesis on these topics? Write to me."
 
 ### Pagina 404
@@ -197,8 +198,9 @@ news/{id}        { date, text, url, visible }
 workshops/{id}   { title, description, role, date, url, urlLabel, order }
 committees/{id}  { venue, years:[number], order }
 reviewing/{id}   { journal, publisher, order }
-courses/{id}     { name, degree, institution, role:'Instructor'|'Teaching Assistant',
+courses/{id}     { name, degree, institution, role:'Teacher'|'Teaching Assistant',
                    url, academicYears:[string], order }
+theses/{id}      { title, description, level:''|'Bachelor'|'Master', visible, order }
 ```
 
 - **Il nome di Simona tra gli autori** si riconosce confrontando la forma abbreviata ("S. Nisticò") con `profile.name`, ignorando gli accenti. La regola è in una funzione testata.

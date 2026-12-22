@@ -2,7 +2,7 @@ export interface Course {
   name: string
   degree: string
   institution: string
-  role: 'Instructor' | 'Teaching Assistant'
+  role: 'Teacher' | 'Teaching Assistant'
   link?: string
   academicYears: string[]
 }
@@ -21,7 +21,7 @@ export const teaching: { courses: Course[], supervision: Supervision } = {
       name: 'Elements of Computational Mathematics',
       degree: 'BSc in Computer Engineering',
       institution: DIMES,
-      role: 'Instructor',
+      role: 'Teacher',
       link: 'https://www.unical.it/storage/cds/47758/activities/203465/?lang=en',
       academicYears: ['2025–26', '2026–27'],
     },

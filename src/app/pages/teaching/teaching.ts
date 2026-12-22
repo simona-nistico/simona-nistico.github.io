@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core'
-import { sortCourses } from '../../../lib/view'
+import { sortCourses, thesisLevel } from '../../../lib/view'
 import { ContentStore } from '../../core/content-store'
 import { SeoService } from '../../core/seo.service'
 import { CollabBox } from '../../shared/collab-box'
@@ -28,7 +28,7 @@ import { CollabBox } from '../../shared/collab-box'
                 </h3>
                 <p class="venue">{{ c.institution ? c.degree + ', ' + c.institution : c.degree }}</p>
               </div>
-              <span class="role" [class.lead-role]="c.role === 'Instructor'">{{ c.role === 'Instructor' ? 'Instructor' : 'Teaching assistant' }}</span>
+              <span class="role" [class.lead-role]="c.role === 'Teacher'">{{ c.role === 'Teacher' ? 'Teacher' : 'Teaching assistant' }}</span>
             </article>
           }
         </div>
@@ -55,9 +55,25 @@ import { CollabBox } from '../../shared/collab-box'
         }
       </section>
     }
+    @if (theses().length) {
+      <section class="section" aria-labelledby="topics-title">
+        <div class="section-head"><h2 id="topics-title" class="h2">Available thesis topics</h2></div>
+        <div class="sheet">
+          @for (t of theses(); track t.id) {
+            <article class="row">
+              <div class="about">
+                <h3>{{ t.title }}</h3>
+                @if (t.description) { <p>{{ t.description }}</p> }
+              </div>
+              <span class="role">{{ level(t.level) }}</span>
+            </article>
+          }
+        </div>
+      </section>
+    }
     <app-collab-box
       class="closing" [title]="profile().collab.title" [email]="profile().links.email"
-      text="Interested in a thesis on these topics? Write to me."
+      [text]="theses().length ? 'Interested in a thesis on these topics? Write to me.' : 'Interested in a thesis? Write to me.'"
     />
   `,
   styles: `
@@ -81,6 +97,8 @@ export class Teaching {
   private readonly content = inject(ContentStore).content
   protected readonly profile = computed(() => this.content().profile)
   protected readonly courses = computed(() => sortCourses(this.content().courses))
+  protected readonly theses = computed(() => this.content().theses)
+  protected readonly level = thesisLevel
   protected readonly supervision = computed(() => this.content().supervision)
   protected readonly supervises = computed(() => {
     const s = this.supervision()

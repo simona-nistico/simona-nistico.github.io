@@ -1,6 +1,6 @@
 import type { CollectionName, NewsItem, PublicationItem, SiteContent } from '../../lib/content'
 import type { Field } from './fields'
-import { monthYear, sortPublications } from '../../lib/view'
+import { monthYear, sortPublications, thesisLevel } from '../../lib/view'
 
 export interface EntityConfig {
   collection: CollectionName
@@ -150,12 +150,31 @@ export const CONFIGS = {
       { name: 'name', label: 'Name', kind: 'text', required: true },
       { name: 'degree', label: 'Degree', kind: 'text' },
       { name: 'institution', label: 'Institution', kind: 'text' },
-      { name: 'role', label: 'Role', kind: 'select', options: [{ value: 'Instructor', label: 'Instructor' }, { value: 'Teaching Assistant', label: 'Teaching assistant' }] },
+      { name: 'role', label: 'Role', kind: 'select', options: [{ value: 'Teacher', label: 'Teacher' }, { value: 'Teaching Assistant', label: 'Teaching assistant' }] },
       { name: 'academicYears', label: 'Academic years', kind: 'lines', help: 'One per line, like 2025–26.' },
       { name: 'url', label: 'Link', kind: 'url' },
       position,
     ],
     summary: c => c.name,
     detail: c => c.role,
+  },
+  theses: {
+    collection: 'theses',
+    title: 'Available thesis topics',
+    singular: 'thesis topic',
+    help: 'The box of the Teaching page with the topics students can ask for.',
+    fields: [
+      { name: 'title', label: 'Title', kind: 'text', required: true },
+      { name: 'description', label: 'Description', kind: 'textarea' },
+      { name: 'level', label: 'Level', kind: 'select', options: [
+        { value: '', label: thesisLevel('') },
+        { value: 'Bachelor', label: thesisLevel('Bachelor') },
+        { value: 'Master', label: thesisLevel('Master') },
+      ] },
+      visible,
+      position,
+    ],
+    summary: t => t.title,
+    detail: t => join(thesisLevel(t.level), hidden(t)),
   },
 } satisfies Record<CollectionName, EntityConfig>

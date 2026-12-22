@@ -44,5 +44,9 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin();
     }
+    match /theses/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
   }
 }

@@ -64,11 +64,13 @@ export interface Course {
   name: string
   degree: string
   institution: string
-  role: 'Instructor' | 'Teaching Assistant'
+  role: 'Teacher' | 'Teaching Assistant'
   url: string
   academicYears: string[]
   order: number
 }
+/** A thesis students can ask for; an empty level means bachelor's or master's. */
+export interface ThesisTopic { id: string, title: string, description: string, level: '' | 'Bachelor' | 'Master', visible: boolean, order: number }
 export interface SiteContent {
   profile: Profile
   theme: Theme
@@ -82,10 +84,11 @@ export interface SiteContent {
   committees: Committee[]
   reviewing: Reviewing[]
   courses: Course[]
+  theses: ThesisTopic[]
 }
 
 export const SITE_DOCS = ['profile', 'theme', 'metrics', 'supervision'] as const
-export const COLLECTIONS = ['research', 'publications', 'topics', 'news', 'workshops', 'committees', 'reviewing', 'courses'] as const
+export const COLLECTIONS = ['research', 'publications', 'topics', 'news', 'workshops', 'committees', 'reviewing', 'courses', 'theses'] as const
 export type CollectionName = typeof COLLECTIONS[number]
 
 type Raw = Record<string, unknown>
@@ -197,9 +200,17 @@ export function normalizeContent(input: unknown): SiteContent {
       name: str(r.name),
       degree: str(r.degree),
       institution: str(r.institution),
-      role: r.role === 'Instructor' ? 'Instructor' as const : 'Teaching Assistant' as const,
+      role: r.role === 'Teacher' ? 'Teacher' as const : 'Teaching Assistant' as const,
       url: str(r.url),
       academicYears: strings(r.academicYears),
+      order: order(r),
+    }))),
+    theses: byOrder(items(c.theses, (r, id) => ({
+      id,
+      title: str(r.title),
+      description: str(r.description),
+      level: r.level === 'Bachelor' || r.level === 'Master' ? r.level : '' as const,
+      visible: r.visible !== false,
       order: order(r),
     }))),
   }
@@ -207,7 +218,12 @@ export function normalizeContent(input: unknown): SiteContent {
 
 /** What visitors may see: hidden entries never reach the public pages. */
 export function publicContent(c: SiteContent): SiteContent {
-  return { ...c, publications: c.publications.filter(p => p.visible), news: c.news.filter(n => n.visible) }
+  return {
+    ...c,
+    publications: c.publications.filter(p => p.visible),
+    news: c.news.filter(n => n.visible),
+    theses: c.theses.filter(t => t.visible),
+  }
 }
 
 /** A Firestore document id for a BibTeX key (DBLP keys contain slashes, which ids cannot hold). */

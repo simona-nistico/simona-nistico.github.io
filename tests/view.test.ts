@@ -101,11 +101,11 @@ describe('research, news and courses', () => {
     const news = c({ news: [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ id: `${i}`, date: `2025-0${i}-01`, visible: i !== 8 })) }).news
     expect(v.latestNews(news).map(n => n.id)).toEqual(['7', '6', '5', '4', '3', '2'])
   })
-  it('lists instructor courses first, then by latest year', () => {
+  it('lists the courses held as teacher first, then by latest year', () => {
     const courses = c({ courses: [
       { id: 'old', role: 'Teaching Assistant', academicYears: ['2020–21'] },
       { id: 'new', role: 'Teaching Assistant', academicYears: ['2022–23', '2024–25'] },
-      { id: 'mine', role: 'Instructor', academicYears: ['2019–20'] },
+      { id: 'mine', role: 'Teacher', academicYears: ['2019–20'] },
     ] }).courses
     expect(v.sortCourses(courses).map(x => x.id)).toEqual(['mine', 'new', 'old'])
   })

@@ -48,4 +48,9 @@ describe('publicContent', () => {
     expect(publicContent(c).publications.map(p => p.id)).toEqual(['a'])
     expect(publicContent(c).news.map(n => n.id)).toEqual(['m'])
   })
+  it('removes hidden thesis topics', () => {
+    const c = normalizeContent({ theses: [{ id: 'a', level: 'Master' }, { id: 'b', level: 'PhD', visible: false }] })
+    expect(c.theses.map(t => t.level)).toEqual(['Master', ''])
+    expect(publicContent(c).theses.map(t => t.id)).toEqual(['a'])
+  })
 })

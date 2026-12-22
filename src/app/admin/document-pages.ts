@@ -94,11 +94,13 @@ export class MetricsView {
       <h2 class="h3">Thesis supervision</h2>
       <app-document-view doc="supervision" [fields]="fields" [prepare]="toLines" [finish]="fromLines" />
     </section>
+    <app-collection-view [config]="theses" />
     <app-collection-view [config]="courses" />
   `,
   styles: `:host { display: grid; gap: 40px; } section { display: grid; gap: 16px; }`,
 })
 export class TeachingView {
+  protected readonly theses = CONFIGS.theses
   protected readonly courses = CONFIGS.courses
   protected readonly fields: Field[] = [
     { name: 'bachelor', label: 'Bachelor\'s theses', kind: 'text', help: 'A number, or something like 10+.' },
