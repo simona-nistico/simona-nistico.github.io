@@ -127,22 +127,28 @@ I nomi dei menu possono cambiare leggermente.
    gh auth login
    ```
 
-2. Su GitHub, in **Settings → Pages**, controllare che la sorgente sia **GitHub Actions**.
-3. Salvare la configurazione in un commit:
+2. Su GitHub esistono solo `develop` e `gh-pages`: creare `main`, da cui il sito viene pubblicato.
 
    ```bash
-   git commit -m "Configure Firebase" src/firebase.config.ts firestore.rules
+   git push -u origin main
    ```
 
-4. Pubblicare il branch:
+3. Nelle impostazioni del repository su GitHub:
+   - **General → Default branch:** scegliere `main`. Senza, l'aggiornamento notturno non parte.
+   - **Environments → github-pages → Deployment branches:** aggiungere `main`.
+4. Pubblicare il branch con la nuova versione:
 
    ```bash
    git push -u origin quaderno
    ```
 
-5. Su GitHub aprire una pull request da `quaderno` a `main`, aspettare che i controlli siano verdi e unirla.
-6. Quando **Deploy to GitHub Pages** ha finito (scheda **Actions**), aprire
+5. Su GitHub aprire una pull request da `quaderno` a `main` e aspettare che i controlli siano verdi.
+6. In **Settings → Pages** cambiare la sorgente da `gh-pages` a **GitHub Actions**, poi unire la pull request.
+7. Quando **Deploy to GitHub Pages** ha finito (scheda **Actions**), aprire
    <https://simona-nistico.github.io/admin> e accedere.
+
+Il sito precedente resta nel branch `gh-pages`: per tornare indietro basta rimetterlo come sorgente in
+**Settings → Pages** (**Deploy from a branch**).
 
 ## Se qualcosa non va
 
